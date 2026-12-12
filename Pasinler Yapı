@@ -1,0 +1,943 @@
+İşte tüm son düzeltmelerin (`düz dikdörtgen 3D`, `yeni Teklif Formu`, `cam üstüne tıklayınca Kol / Menfez / Kombi + 9 cm / 3,5 cm pay`, `müşteri telefonu`, `teklif notu`, `onay / işleme al` ve `cm` ölçüleri) bulunduğu **en güncel tam kod**. Sağ üstteki **Kopyala** butonuna basıp dosyanızın içine yapıştırabilirsiniz:
+
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b3b6f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pasinler Yapı">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231b3b6f'/%3E%3Crect x='18' y='20' width='28' height='60' rx='3' fill='%23fff' opacity='.92'/%3E%3Crect x='54' y='20' width='28' height='60' rx='3' fill='%23fff' opacity='.65'/%3E%3C/svg%3E">
+<title>Pasinler Yapı - Cam Balkon</title>
+<style>
+:root{--pri:#1e88e5;--navy:#1b3b6f;--grn:#43a047;--red:#e53935;--bg:#f1f5f9;--kart:#fff;--txt:#1e293b;--mut:#64748b;--brd:#e2e8f0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);font-size:15px}
+header{position:sticky;top:0;background:var(--navy);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;z-index:20;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+header .sol{display:flex;align-items:center;gap:10px;min-width:0}
+header h1{font-size:17px;margin:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdrBtn{background:rgba(255,255,255,.22);color:#fff;border:none;border-radius:8px;padding:6px 11px;font-size:13px;font-weight:700;cursor:pointer}
+main{padding:12px;max-width:680px;margin:0 auto;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.kart{background:var(--kart);border-radius:12px;padding:13px;margin-bottom:10px;border:1px solid var(--brd);box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.kBaslik{font-size:12px;font-weight:800;color:#fff;background:var(--navy);margin:-13px -13px 10px;padding:8px 13px;border-radius:11px 11px 0 0;display:flex;justify-content:space-between;align-items:center}
+.kBaslik.yesil{background:#5cb85c}
+label{display:block;font-size:11.5px;color:var(--mut);margin:8px 0 3px;font-weight:700}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:#fff;font-family:inherit;color:var(--txt)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);border-color:var(--pri)}
+.satir{display:flex;gap:8px}.satir>div{flex:1;min-width:0}
+button{border:none;border-radius:9px;padding:11px 13px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer}
+button:active{opacity:.85}
+.btn{background:var(--pri);color:#fff}.btnG{background:var(--grn);color:#fff}.btnR{background:#e57373;color:#fff}.btn2{background:#e2e8f0;color:#1e293b}
+.dashGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.dashK{border-radius:12px;padding:14px 12px;color:#fff;cursor:pointer;min-height:84px;display:flex;flex-direction:column;justify-content:space-between}
+.dashK b{font-size:14px;line-height:1.25}.dashK span{font-size:22px;font-weight:800}
+.c1{background:#f6b94d}.c2{background:#e57373}.c3{background:#6ec071}.c4{background:#2997ff}.c5{background:#555}
+.chipRow{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{padding:6px 11px;border-radius:18px;border:1px solid #cbd5e1;background:#f8fafc;font-size:13px;font-weight:600;cursor:pointer}
+.chip.aktif{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chkRow{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f1f5f9;font-size:14px}
+.chkRow:last-child{border-bottom:none}.chkRow input[type=checkbox]{width:20px;height:20px;accent-color:var(--pri)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--navy);display:flex;max-width:680px;margin:0 auto;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20}
+.nav button{flex:1;background:none;padding:5px 2px;font-size:11px;color:rgba(255,255,255,.72);display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600}
+.nav button.aktif{color:#fff}.nav span.nIco{font-size:19px;line-height:1.1}
+.wizBar{position:fixed;left:0;right:0;bottom:0;background:#444;color:#fff;display:flex;justify-content:space-between;align-items:center;max-width:680px;margin:0 auto;padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:25}
+.wizBar button{background:none;color:#fff;padding:6px 10px;font-size:14px}
+.dots{display:flex;gap:6px}.dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}.dots span.aktif{background:#fff}
+.urunGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.urunKart{background:#fff;border:1px solid var(--brd);border-radius:11px;padding:10px 8px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.urunKart b{display:block;font-size:12.5px;margin:4px 0;line-height:1.2}.urunKart .fiy{font-size:14px;font-weight:800}.urunKart .kg{font-size:11px;color:var(--mut)}
+.kesimRow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #f1f5f9}
+.kesimRow .sol{display:flex;align-items:center;gap:7px;flex:1.6;font-size:13px;font-weight:600}
+.kesimRow input{width:95px;text-align:right;font-weight:700;padding:6px 8px}
+.maviBaslik{background:var(--navy);color:#fff;margin:-12px -12px 10px;padding:10px 14px}
+.svgWrap{overflow-x:auto;background:#fff;border:1px solid var(--brd);border-radius:10px;padding:6px;text-align:center}
+.tabs{display:flex;background:#e2e8f0;border-radius:10px;padding:3px;margin-bottom:8px}
+.tabs button{flex:1;padding:8px;border-radius:8px;background:none;color:var(--mut);font-size:13px}
+.tabs button.aktif{background:#fff;color:var(--navy)}
+.canvas3d{width:100%;height:255px;background:linear-gradient(180deg,#dbeafe 0%,#f8fafc 70%,#cbd5e1 100%);border:1px solid var(--brd);border-radius:11px;touch-action:none;display:block}
+.fotoGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.fotoItem{position:relative;border-radius:8px;overflow:hidden;border:1px solid #cbd5e1;aspect-ratio:1;background:#e2e8f0}
+.fotoItem img{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.fotoSil{position:absolute;top:4px;right:4px;background:rgba(220,38,38,.9);color:#fff;border-radius:50%;width:22px;height:22px;font-size:12px;display:flex;align-items:center;justify-content:center;padding:0}
+.fabMenu{position:fixed;right:14px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.fabBtn{width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;font-size:22px;box-shadow:0 4px 12px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
+.fabItem{background:#374151;color:#fff;padding:9px 14px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer}
+.modalBg{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.modal{background:#fff;width:100%;max-width:680px;border-radius:16px 16px 0 0;padding:15px 15px calc(18px + env(safe-area-inset-bottom));max-height:90vh;overflow-y:auto}
+.modalHdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:800;font-size:16px}
+.altSheet{position:fixed;left:0;right:0;bottom:0;background:#fff;max-width:680px;margin:0 auto;border-top:3px solid var(--navy);border-radius:16px 16px 0 0;padding:12px 14px calc(14px + env(safe-area-inset-bottom));z-index:40;box-shadow:0 -6px 24px rgba(0,0,0,.16)}
+.kucuk{font-size:12px;color:var(--mut)}
+.pdfSheet{background:#fff;border:1px solid #cbd5e1;font-size:12px;color:#111;overflow:hidden;border-radius:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pdfSheet table{width:100%;border-collapse:collapse}
+.pdfSheet th,.pdfSheet td{border:1px solid #cbd5e1;padding:6px 5px;text-align:center}
+.pdfSheet th{background:#1b3b6f;color:#fff;font-weight:700}
+.solT{text-align:left!important}.sagT{text-align:right!important}
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  body{background:#fff}header,.nav,.wizBar,.fabMenu,.modalBg,.altSheet,.noPrint{display:none!important}
+  main{padding:0;margin:0;max-width:100%}.pdfSheet{border:none;border-radius:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="sol"><button id="geriBtn" class="hdrBtn" style="display:none">←</button><h1 id="baslik">PASİNLER YAPI</h1></div>
+  <button id="sagBtn" class="hdrBtn" style="display:none"></button>
+</header>
+<main id="app"></main>
+<div id="navRoot"></div>
+<div id="fabRoot"></div>
+<div id="sheetRoot"></div>
+<div id="modalRoot"></div>
+
+<script>
+const K_A='pv10_a',K_C='pv10_c',K_S='pv10_s',K_P='pv10_p';
+const DEF_A={firma:'PASİNLER YAPI',yetkili:'Ahmet',tel:'0507 184 19 26',adres:'',kdv:0,geminiKey:'',teklifSart:'Fiyatlarımız Peşin/Havale ödemelerde geçerlidir.\nÜrünlerimiz 2 yıl garantilidir. Teslim süresi 15 iş günüdür.\nTeklif geçerlilik süresi 15 gündür.'};
+const DEF_KESIM={minBoy:150,maxKanat:65,duvarPay:2.5,kose90Pay:2.5,kose135Pay:2.5,camBosluk:0.5,yukCamFark:17.5,yanDikmeYukFark:17.0,camFitilFark:5.0,basBitBazaCamFark:3.4,ortaBazaCamFark:1.8,koseBazaCamFark:2.4,kombiUstPay:9.0,kombiYanPay:3.5,ispanAcilirPay:0,ispanYaniPay:0,perdelikPay:4.0,damlalikPay:4.0};
+const RENK_A=['Eloksal','Bronz','Ahşap','Antrasit Gri','Beyaz','Siyah'];
+const RENK_C=['ŞEFFAF','FÜME','BRONZ','YEŞİL','MAVİ'];
+const mkA=(id,ad,kgmt,f=160,sec=[])=>({id,ad,tip:'alu',kgmt,metreHesap:false,fiyat:f,fiyatlar:{Eloksal:f,Bronz:f,Ahşap:f,'Antrasit Gri':f,Beyaz:f,Siyah:f},birim:'kg',secenekler:sec,secili:sec[0]||'',foto:''});
+
+const DEF_U=[
+  mkA('u_ustKasa','T.2101 Üst Kasa',1.464,160,['T.2101 Lüks','T.2102 Fitilli']),
+  mkA('u_altKasa','T.2103 Alt Kasa',1.278,160,['T.2103 Damlalıklı','T.2106 Ekonomik']),
+  mkA('u_baza','T.2111 Baza 8mm',0.988,160,['T.2111 Fırtına 8mm','T.2115 Gold 10mm']),
+  mkA('u_dikme','T.2121 Yan Dikme',0.375,160,['T.2121 (40×27)','T.2115 Dikme']),
+  mkA('u_perdelik','T.2108 Perdelik',1.481,160,['58.5mm','76.5mm']),
+  mkA('u_kucukH','T.2134 Küçük H',0.153,160,['8mm (T.2134)','10mm (T.2136)']),
+  mkA('u_buyukH','T.2133 Büyük H',0.247,160,['8mm (T.2133)','10mm (T.2135)']),
+  mkA('u_fitil135','T.2137 135° Fitil',0.333,160,[]),
+  mkA('u_damlalik','Harici Damlalık',0.480,160,[]),
+  mkA('u_ispanP','T.2123 İspanyolet',0.365,160,[]),
+  {id:'u_cam_ŞEFFAF',ad:'Şeffaf Cam',tip:'cam',camRenk:'ŞEFFAF',kgmt:0,fiyat:550,birim:'m2',secenekler:['TEMPERLİ + RODAJLI','10mm TEMPERLİ'],secili:'TEMPERLİ + RODAJLI',foto:''},
+  {id:'u_cam_FÜME',ad:'Füme Cam',tip:'cam',camRenk:'FÜME',kgmt:0,fiyat:650,birim:'m2',secenekler:['TEMPERLİ + RODAJLI','10mm TEMPERLİ'],secili:'TEMPERLİ + RODAJLI',foto:''},
+  {id:'u_cam_BRONZ',ad:'Bronz Cam',tip:'cam',camRenk:'BRONZ',kgmt:0,fiyat:650,birim:'m2',secenekler:['TEMPERLİ + RODAJLI'],secili:'TEMPERLİ + RODAJLI',foto:''},
+  {id:'u_cam_YEŞİL',ad:'Yeşil Cam',tip:'cam',camRenk:'YEŞİL',kgmt:0,fiyat:690,birim:'m2',secenekler:['TEMPERLİ + RODAJLI'],secili:'TEMPERLİ + RODAJLI',foto:''},
+  {id:'u_cam_MAVİ',ad:'Mavi Cam',tip:'cam',camRenk:'MAVİ',kgmt:0,fiyat:710,birim:'m2',secenekler:['TEMPERLİ + RODAJLI'],secili:'TEMPERLİ + RODAJLI',foto:''},
+  {id:'u_kilFitil',ad:'Kıl Fitil',tip:'mt',kgmt:0,fiyat:3.5,birim:'mt',secenekler:['67*1000','67*1200','67*1500','67*1600'],secili:'67*1200',foto:''},
+  {id:'u_tekerT',ad:'Rulman Zamaklı',tip:'adet',kgmt:0,fiyat:25,birim:'adet',secenekler:['Lüks Zamaklı','Ekonomik'],secili:'Lüks Zamaklı',foto:''},
+  {id:'u_teker',ad:'Pim Menteşe',tip:'adet',kgmt:0,fiyat:25,birim:'adet',secenekler:['Lüks Pim','Isı Yalıtımlı'],secili:'Lüks Pim',foto:''},
+  {id:'u_cikis',ad:'Çıkış Yolu & Kapak',tip:'adet',kgmt:0,fiyat:22,birim:'adet',secenekler:['Siyah','Gri'],secili:'Siyah',foto:''},
+  {id:'u_bitimK',ad:'Bitim & Baza Kapak',tip:'adet',kgmt:0,fiyat:8,birim:'adet',secenekler:['Siyah','Gri'],secili:'Siyah',foto:''},
+  {id:'u_kilit',ad:'Kilit & Boynuz',tip:'adet',kgmt:0,fiyat:70,birim:'adet',secenekler:['Halkalı Lüks','Düz Lüks'],secili:'Halkalı Lüks',foto:''},
+  {id:'u_park',ad:'Bakla / Stoplama',tip:'adet',kgmt:0,fiyat:25,birim:'adet',secenekler:['3lü','5li','7li','9lu'],secili:'5li',foto:''},
+  {id:'u_zincir',ad:'Boncuk İpi',tip:'mt',kgmt:0,fiyat:18,birim:'mt',secenekler:['Gri','Beyaz','Siyah'],secili:'Gri',foto:''},
+  {id:'u_takoz',ad:'Dikme Aparatı',tip:'adet',kgmt:0,fiyat:12,birim:'adet',secenekler:['Lüks','Ekonomik'],secili:'Lüks',foto:''},
+  {id:'u_ispanKol',ad:'İspanyolet Kol',tip:'adet',kgmt:0,fiyat:180,birim:'adet',secenekler:['Siyah','Beyaz'],secili:'Siyah',foto:''},
+  {id:'u_silikon',ad:'Silikon',tip:'adet',kgmt:0,fiyat:95,birim:'adet',secenekler:['Şeffaf','Beyaz','Siyah'],secili:'Şeffaf',foto:''}
+];
+
+const DEF_SIS=[
+  {id:'sys_1',ad:'8 mm Katlanır Cam Balkon',camKal:'8 mm',kesim:JSON.parse(JSON.stringify(DEF_KESIM)),urunler:JSON.parse(JSON.stringify(DEF_U)),iscilikM2:350},
+  {id:'sys_2',ad:'10 mm Katlanır Cam Balkon',camKal:'10 mm',kesim:Object.assign({},DEF_KESIM,{yukCamFark:18.0}),urunler:DEF_U.map(u=>u.tip==='cam'?Object.assign({},u,{fiyat:u.fiyat+140,secili:'10mm TEMPERLİ'}):JSON.parse(JSON.stringify(u))),iscilikM2:400},
+  {id:'sys_3',ad:'Isıcamlı Katlanır Cam Balkon',camKal:'4+12+4 Isıcam',kesim:Object.assign({},DEF_KESIM,{yukCamFark:19.5}),urunler:DEF_U.map(u=>u.tip==='cam'?Object.assign({},u,{fiyat:u.fiyat+450}):JSON.parse(JSON.stringify(u))),iscilikM2:450},
+  {id:'sys_4',ad:'Sürme Cam Balkon',camKal:'8 mm',kesim:Object.assign({},DEF_KESIM,{maxKanat:95,yukCamFark:18.0}),urunler:JSON.parse(JSON.stringify(DEF_U)),iscilikM2:400}
+];
+
+const ALU_HEX={'Eloksal':'#9ca3af','Bronz':'#78350f','Ahşap':'#8c5828','Antrasit Gri':'#475569','Beyaz':'#e2e8f0','Siyah':'#1e293b'};
+const CAM_HEX={'ŞEFFAF':'rgba(186,230,253,.45)','FÜME':'rgba(100,116,139,.48)','BRONZ':'rgba(217,119,6,.36)','YEŞİL':'rgba(74,222,128,.36)','MAVİ':'rgba(96,165,250,.45)'};
+
+function musteriSistemAdi(sys){
+  const a=(sys.ad||'').toLocaleLowerCase('tr-TR');
+  if(a.includes('sürme'))return 'Sürme Cam Balkon';
+  if(a.includes('giyotin'))return 'Giyotin Cam Balkon';
+  if(a.includes('ısıcam'))return 'Isıcamlı Katlanır Cam Balkon';
+  return 'Katlanır Cam Balkon';
+}
+
+function profilGorsel(u,s=48){
+  if(u&&u.foto)return `<img src="${u.foto}" style="width:${s}px;height:${s}px;object-fit:contain;border-radius:6px;background:#fff;border:1px solid #e2e8f0">`;
+  if(u.id==='u_baza')return `<svg width="${s}" height="${s}" viewBox="0 0 60 60"><path d="M12 52 L12 46 Q12 18 25 10 L25 32 L35 32 L35 10 Q48 18 48 46 L48 52 L39 52 L39 43 L21 43 L21 52 Z" fill="#111"/></svg>`;
+  if(u.id==='u_ustKasa'||u.id==='u_altKasa')return `<svg width="${s}" height="${s}" viewBox="0 0 60 60"><path d="M14 10 L46 10 L46 52 L14 52 L14 10 M21 15 L21 26 L39 26 L39 15 M18 32 L42 32 L42 47 L18 47 Z" fill="none" stroke="#111" stroke-width="3.2"/></svg>`;
+  if(u.id==='u_dikme')return `<svg width="${s}" height="${s}" viewBox="0 0 60 60"><path d="M12 14 L48 14 L48 50 L12 50 Z M20 20 L20 34 L42 34 L42 20" fill="none" stroke="#111" stroke-width="3"/></svg>`;
+  if(u.id==='u_kucukH'||u.id==='u_buyukH')return `<svg width="${s}" height="${s}" viewBox="0 0 60 60"><path d="M22 10 L22 30 L38 30 L38 10 M22 28 L15 36 L15 50 L21 50 M38 28 L45 36 L45 50 L39 50" fill="none" stroke="#111" stroke-width="3.2"/></svg>`;
+  if(u.tip==='cam'){const cf=CAM_HEX[u.camRenk]||'rgba(186,230,253,.5)';return `<svg width="${s}" height="${s}" viewBox="0 0 60 60"><polygon points="14,12 46,8 46,48 14,52" fill="${cf}" stroke="#475569" stroke-width="1.5"/></svg>`;}
+  if(u.id==='u_silikon')return `<svg width="${s}" height="${s}" viewBox="0 0 60 60"><rect x="23" y="22" width="14" height="30" rx="2" fill="#f97316"/><polygon points="27,22 33,22 30,8" fill="#e2e8f0" stroke="#64748b"/></svg>`;
+  return `<svg width="${s}" height="${s}" viewBox="0 0 60 60"><rect x="14" y="16" width="32" height="28" rx="6" fill="#475569"/><circle cx="30" cy="30" r="7" fill="#cbd5e1"/></svg>`;
+}
+
+const $=id=>document.getElementById(id);
+const okuLS=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}};
+const yazLS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){alert('Hafıza dolu; gereksiz fotoğrafları silin.');}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const para=n=>'₺'+new Intl.NumberFormat('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n||0);
+const r1=n=>Math.round((+n||0)*10)/10;
+const cmF=n=>new Intl.NumberFormat('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1}).format(n||0)+' cm';
+const m2F=n=>new Intl.NumberFormat('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n||0)+' m²';
+const bugun=()=>new Date().toISOString().slice(0,10);
+const trT=s=>s?s.split('-').reverse().join('.'):'';
+
+function kucultFoto(file,maxB,kal,cb){
+  const r=new FileReader();
+  r.onload=()=>{const img=new Image();img.onload=()=>{let w=img.width,h=img.height;if(w>h&&w>maxB){h=Math.round(h*maxB/w);w=maxB;}else if(h>=w&&h>maxB){w=Math.round(w*maxB/h);h=maxB;}const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);cb(cv.toDataURL('image/jpeg',kal));};img.src=r.result;};
+  r.readAsDataURL(file);
+}
+
+let ayar=Object.assign({},DEF_A,okuLS(K_A,{}));
+let cariler=okuLS(K_C,[]);
+let sistemler=okuLS(K_S,null);
+if(!sistemler||!sistemler.length){sistemler=JSON.parse(JSON.stringify(DEF_SIS));yazLS(K_S,sistemler);}
+let projeler=okuLS(K_P,[]);
+const saveA=()=>yazLS(K_A,ayar),saveC=()=>yazLS(K_C,cariler),saveS=()=>yazLS(K_S,sistemler),saveP=()=>yazLS(K_P,projeler);
+
+let sekme='home',listeFiltre='Tümü',aktifCariId=null,aktifPrjId=null,aktifSisId=null,fabAcik=false,seciliCam=null,wiz=null,pdfView=null,viewMode='2d',detayCizim='2d',st3d={yaw:0.35,pitch:0.16,zoom:1,open:0};
+
+/* ---------- CM CİNSİNDEN KESİM HESABI ---------- */
+function panelBazaCamHesap(cephe,pi,prj,sys){
+  const k=sys.kesim,N=Math.max(1,cephe.paneller.length),pan=cephe.paneller[pi],W=+cephe.gen||0;
+  const aciP=a=>a==='Duvar'?(+k.duvarPay):((a==='90°'||a==='270°')?(+k.kose90Pay):(+k.kose135Pay));
+  const netCamToplam=W-aciP(cephe.solAci)-aciP(cephe.sagAci)-(N-1)*(+k.camBosluk);
+  let fark=+k.ortaBazaCamFark;
+  if(pi===0)fark=cephe.solAci==='Duvar'?+k.basBitBazaCamFark:+k.koseBazaCamFark;
+  else if(pi===N-1)fark=cephe.sagAci==='Duvar'?+k.basBitBazaCamFark:+k.koseBazaCamFark;
+  let ispanDus=0;
+  if(prj.ispanyolet){const ki=cephe.paneller.findIndex(x=>x.tip==='Kanat');if(pan.tip==='Kanat')ispanDus=+k.ispanAcilirPay;else if(ki>-1&&Math.abs(pi-ki)===1)ispanDus=+k.ispanYaniPay;}
+  let camEn,bazaEn;
+  if(pan.manuelCam!=null&&+pan.manuelCam>0){camEn=r1(+pan.manuelCam);bazaEn=r1(Math.max(4,camEn-fark));}
+  else if(pan.manuelBaza!=null&&+pan.manuelBaza>0){bazaEn=r1(+pan.manuelBaza);camEn=r1(Math.max(4,bazaEn+fark-ispanDus));}
+  else{camEn=r1(Math.max(4,(netCamToplam/N)-ispanDus));bazaEn=r1(Math.max(4,camEn-fark));}
+  return{camEn,bazaEn,fark};
+}
+
+function hesaplaProje(prj){
+  const sys=sistemler.find(s=>s.id===prj.sistemId)||sistemler[0],k=sys.kesim,uMap={};
+  sys.urunler.forEach(u=>uMap[u.id]=u);
+  const miktar=Math.max(1,+prj.miktar||1),secimler=prj.secimler||{};
+  let toplamAlan=0,toplamCamAlan=0,kalemler=[],toplamCamAdet=0,toplamW=0,maxH=0,kose135Say=0,kolKanatSay=0;
+  const kasaGruplar=[],camGruplar={},bazaGruplar={},fitilBoyList=[],dikmeBoyList=[];
+
+  (prj.cepheler||[]).forEach((c,ci)=>{
+    const W=+c.gen||0,H=+c.yuk||0;
+    toplamAlan+=(W*Math.max(H,+k.minBoy||0)/10000)*miktar;toplamW+=W*miktar;if(H>maxH)maxH=H;
+    if(c.sagAci==='135°'||c.sagAci==='225°')kose135Say+=miktar;
+    const netH=Math.max(20,H-((prj.perdelik?+k.perdelikPay:0)+(prj.damlalik?+k.damlalikPay:0)));
+    const camBoy=r1(Math.max(10,netH-(+k.yukCamFark))),dikmeBoy=r1(Math.max(10,netH-(+k.yanDikmeYukFark))),fitilBoy=r1(Math.max(5,camBoy-(+k.camFitilFark)));
+    kasaGruplar.push({boy:W,adet:miktar});if(c.solAci==='Duvar')dikmeBoyList.push(dikmeBoy);if(c.sagAci==='Duvar')dikmeBoyList.push(dikmeBoy);fitilBoyList.push(fitilBoy);
+
+    c.paneller.forEach((pan,pi)=>{
+      const{bazaEn,camEn}=panelBazaCamHesap(c,pi,prj,sys);
+      toplamCamAdet+=miktar;toplamCamAlan+=(camEn*camBoy/10000)*miktar;if(pan.tip==='Kanat')kolKanatSay+=miktar;
+      let notlar=[];
+      if(pan.kombi){
+        const cu=r1(Math.max(2,(+pan.kombi.ust)-(+pan.kombi.ustPay))),cy=r1(Math.max(2,(+pan.kombi.yan)-(+pan.kombi.yanPay)));
+        notlar.push(`Kombi Ø${pan.kombi.cap} (Üst:${cu} / ${pan.kombi.taraf==='sag'?'Sağ':'Sol'}:${cy} cm)`);
+      }
+      if(pan.menfez)notlar.push(`Menfez Ø${pan.menfez.cap}`);
+      const notStr=notlar.join(', ');
+      const ck=`${camEn}x${camBoy}|${notStr}`;
+      if(!camGruplar[ck])camGruplar[ck]={en:camEn,boy:camBoy,adet:0,not:notStr};
+      camGruplar[ck].adet+=miktar;
+      if(!bazaGruplar[bazaEn])bazaGruplar[bazaEn]={boy:bazaEn,adet:0};bazaGruplar[bazaEn].adet+=2*miktar;
+    });
+  });
+
+  const ekleMal=(id,olcuCm,adet,ozelM2=0)=>{
+    const u=uMap[id];if(!u||!adet)return;
+    let tutar=0,kg=0,acik='';
+    const fiyat=(u.tip==='alu'&&u.fiyatlar&&u.fiyatlar[prj.aluRenk]!=null)?+u.fiyatlar[prj.aluRenk]:(+u.fiyat||0);
+    if(u.tip==='cam'){tutar=ozelM2*fiyat;acik=m2F(ozelM2);}
+    else if(u.tip==='alu'){const m=(olcuCm/100)*adet;kg=m*(+u.kgmt||0);tutar=u.metreHesap?m*fiyat:kg*fiyat;acik=u.metreHesap?`${m.toFixed(1)} m`:`${kg.toFixed(2)} kg`;}
+    else if(u.tip==='mt'){const m=(olcuCm/100)*adet;tutar=m*fiyat;acik=`${m.toFixed(1)} m`;}
+    else{tutar=adet*fiyat;acik=`${adet} Adet`;}
+    const secili=secimler[id]||(u.secili||(u.secenekler&&u.secenekler[0])||'');
+    kalemler.push({u,id,ad:u.ad,tip:u.tip,olcuCm,adet,tutar,kg,acik,birimFiyat:fiyat,secenekler:u.secenekler||[],secili});
+  };
+
+  if(!prj.camsiz){const ck='u_cam_'+(prj.camRenk||'FÜME'),key=uMap[ck]?ck:'u_cam_FÜME';Object.values(camGruplar).forEach(g=>ekleMal(key,`${cmF(g.en)}×${cmF(g.boy)}`,g.adet,(g.en*g.boy/10000)*g.adet));}
+  Object.values(bazaGruplar).forEach(b=>ekleMal('u_baza',b.boy,b.adet));
+  kasaGruplar.forEach(kg=>{ekleMal('u_ustKasa',kg.boy,kg.adet);ekleMal('u_altKasa',kg.boy,kg.adet);if(prj.perdelik)ekleMal('u_perdelik',kg.boy,kg.adet);if(prj.damlalik)ekleMal('u_damlalik',kg.boy,kg.adet);});
+  const ortDikmeBoy=dikmeBoyList[0]||r1(Math.max(10,(maxH||150)-(+k.yanDikmeYukFark)));
+  ekleMal('u_dikme',ortDikmeBoy,Math.max(2*miktar,dikmeBoyList.length*miktar));
+  const fitilBoy=fitilBoyList[0]||r1(Math.max(10,(maxH||150)-(+k.yukCamFark)-(+k.camFitilFark)));
+  if(toplamCamAdet>0){
+    ekleMal('u_kucukH',fitilBoy,2*miktar);ekleMal('u_buyukH',fitilBoy,Math.max(0,toplamCamAdet-2*miktar));
+    if(kose135Say>0)ekleMal('u_fitil135',fitilBoy,kose135Say*2);
+    ekleMal('u_kilFitil',fitilBoy,toplamCamAdet*2);ekleMal('u_kilFitil',r1(toplamW/miktar),4*miktar);
+  }
+  if(prj.ispanyolet){ekleMal('u_ispanP',fitilBoy,Math.max(1,kolKanatSay));ekleMal('u_ispanKol',0,Math.max(1,kolKanatSay));}
+  const tek=Math.max(0,toplamCamAdet-miktar);
+  ekleMal('u_tekerT',0,tek*2);ekleMal('u_teker',0,2*miktar);ekleMal('u_cikis',0,2*miktar);
+  ekleMal('u_bitimK',0,4*miktar);ekleMal('u_kilit',0,2*miktar);ekleMal('u_park',0,2*miktar);
+  ekleMal('u_zincir',maxH||150,miktar);ekleMal('u_takoz',0,4*miktar);ekleMal('u_silikon',0,Math.max(2,prj.cepheler.length*2)*miktar);
+
+  const camMal=kalemler.filter(x=>x.tip==='cam').reduce((a,b)=>a+b.tutar,0),aluMal=kalemler.filter(x=>x.tip==='alu').reduce((a,b)=>a+b.tutar,0),aluKg=kalemler.filter(x=>x.tip==='alu').reduce((a,b)=>a+b.kg,0);
+  const digerMal=kalemler.filter(x=>x.tip!=='cam'&&x.tip!=='alu').reduce((a,b)=>a+b.tutar,0),iscilik=prj.montaj?toplamAlan*(+sys.iscilikM2||0):0;
+  const toplamMaliyet=camMal+aluMal+digerMal+iscilik,m2Fiyat=+prj.m2Fiyat||0,araToplam=toplamAlan*m2Fiyat;
+  const kdvTutar=araToplam*((+ayar.kdv||0)/100),genelToplam=araToplam+kdvTutar,kazanc=genelToplam-toplamMaliyet,karOran=genelToplam>0?(kazanc/genelToplam)*100:0;
+  return{sys,toplamAlan,toplamCamAlan,toplamCamAdet,camGruplar,ortDikmeBoy,fitilBoy,kalemler,camMal,aluMal,aluKg,digerMal,iscilik,toplamMaliyet,m2Fiyat,araToplam,kdvTutar,genelToplam,kazanc,karOran};
+}
+
+/* ---------- 3D MİMARİ ORTOGRAFİK MOTOR (DÜZ DİKDÖRTGEN CAMLAR) ---------- */
+function draw3D(canvas,prj,st){
+  if(!canvas||!(prj.cepheler||[]).length)return;
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width=(canvas.clientWidth?canvas.clientWidth*2:(canvas.width||640));
+  const H=canvas.height=(canvas.clientHeight?canvas.clientHeight*2:(canvas.height||460));
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#e0f2fe');g.addColorStop(0.68,'#f8fafc');g.addColorStop(1,'#cbd5e1');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+
+  const aluHex=ALU_HEX[prj.aluRenk]||'#334155',camFill=CAM_HEX[prj.camRenk]||'rgba(147,197,253,0.48)';
+  let wx=0,wz=0,ang=0;const segs=[];
+  prj.cepheler.forEach((c,ci)=>{
+    const len=Math.max(0.4,(+c.gen||100)/100),h=Math.max(0.4,(+c.yuk||150)/100),dx=Math.cos(ang),dz=Math.sin(ang);
+    segs.push({c,ci,x0:wx,z0:wz,x1:wx+dx*len,z1:wz+dz*len,dx,dz,nx:-dz,nz:dx,len,h});
+    wx+=dx*len;wz+=dz*len;
+    if(ci<prj.cepheler.length-1){const a=parseFloat(c.sagAci);ang+=!isNaN(a)?((180-Math.abs(a))*Math.PI/180)*(a<0?-1:1):Math.PI/2;}
+  });
+
+  let minX=999,maxX=-999,minZ=999,maxZ=-999,maxH=1.5;
+  segs.forEach(s=>{minX=Math.min(minX,s.x0,s.x1);maxX=Math.max(maxX,s.x0,s.x1);minZ=Math.min(minZ,s.z0,s.z1);maxZ=Math.max(maxZ,s.z0,s.z1);if(s.h>maxH)maxH=s.h;});
+  const cx=(minX+maxX)/2,cz=(minZ+maxZ)/2,span=Math.max(1.8,maxX-minX,maxZ-minZ,maxH*1.25);
+  const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+  const scale=Math.min(W,H)*0.72*st.zoom/span;
+
+  const proj=(x,y,z)=>{
+    const px=x-cx,py=y,pz=z-cz;
+    const rx=px*cy-pz*sy, rz=px*sy+pz*cy;
+    const ry=py*cp-rz*sp, depth=py*sp+rz*cp;
+    return{x:W/2+rx*scale,y:H/2-ry*scale,z:depth};
+  };
+
+  const faces=[],addQ=(pts,fill,stroke,lw=1.2,sheen=false,extra=null)=>{
+    const p2=pts.map(p=>proj(p[0],p[1],p[2]));
+    faces.push({p2,z:(p2[0].z+p2[1].z+p2[2].z+p2[3].z)/4,fill,stroke,lw,sheen,extra});
+  };
+
+  addQ([[minX-0.3,-maxH/2-0.02,minZ-0.3],[maxX+0.3,-maxH/2-0.02,minZ-0.3],[maxX+0.3,-maxH/2-0.02,maxZ+0.3],[minX-0.3,-maxH/2-0.02,maxZ+0.3]],'#94a3b8','#64748b',1);
+  addQ([[minX-0.3,-maxH/2-0.14,minZ-0.3],[maxX+0.3,-maxH/2-0.14,minZ-0.3],[maxX+0.3,-maxH/2-0.02,minZ-0.3],[minX-0.3,-maxH/2-0.02,minZ-0.3]],'#cbd5e1','#64748b',1);
+
+  segs.forEach(s=>{
+    const yB=-s.h/2,yT=s.h/2,kH=0.065,bH=0.055;
+    addQ([[s.x0,yB,s.z0],[s.x1,yB,s.z1],[s.x1,yB+kH,s.z1],[s.x0,yB+kH,s.z0]],aluHex,'#0f172a',1.4);
+    addQ([[s.x0,yT-kH,s.z0],[s.x1,yT-kH,s.z1],[s.x1,yT,s.z1],[s.x0,yT,s.z0]],aluHex,'#0f172a',1.4);
+    addQ([[s.x0,yB,s.z0],[s.x0+s.dx*0.03,yB,s.z0+s.dz*0.03],[s.x0+s.dx*0.03,yT,s.z0+s.dz*0.03],[s.x0,yT,s.z0]],aluHex,'#0f172a',1);
+    addQ([[s.x1-s.dx*0.03,yB,s.z1-s.dz*0.03],[s.x1,yB,s.z1],[s.x1,yT,s.z1],[s.x1-s.dx*0.03,yT,s.z1-s.dz*0.03]],aluHex,'#0f172a',1);
+
+    const N=s.c.paneller.length,step=s.len/N;
+    s.c.paneller.forEach((pan,pi)=>{
+      let t0=pi*step+0.005,t1=(pi+1)*step-0.005,pw=t1-t0,ax0=s.x0+s.dx*t0,az0=s.z0+s.dz*t0,ax1=s.x0+s.dx*t1,az1=s.z0+s.dz*t1;
+      if(st.open>0&&pan.yon!=='Sabit'){
+        const fold=st.open*1.42,pX=(pan.yon==='Sol')?(s.x0+s.dx*(0.05+pi*0.045)):(s.x1-s.dx*(0.05+(N-1-pi)*0.045)),pZ=(pan.yon==='Sol')?(s.z0+s.dz*(0.05+pi*0.045)):(s.z1-s.dz*(0.05+(N-1-pi)*0.045));
+        const cpX=ax0+(pX-ax0)*st.open,cpZ=az0+(pZ-az0)*st.open,ds=pan.yon==='Sol'?1:-1,fdx=s.dx*Math.cos(fold)+s.nx*Math.sin(fold)*ds,fdz=s.dz*Math.cos(fold)+s.nz*Math.sin(fold)*ds;
+        ax0=cpX;az0=cpZ;ax1=ax0+fdx*pw;az1=az0+fdz*pw;
+      }
+      addQ([[ax0,yB+kH,az0],[ax1,yB+kH,az1],[ax1,yB+kH+bH,az1],[ax0,yB+kH+bH,az0]],aluHex,'#1e293b',1);
+      addQ([[ax0,yT-kH-bH,az0],[ax1,yT-kH-bH,az1],[ax1,yT-kH,az1],[ax0,yT-kH,az0]],aluHex,'#1e293b',1);
+      addQ([[ax0,yB+kH+bH,az0],[ax1,yB+kH+bH,az1],[ax1,yT-kH-bH,az1],[ax0,yT-kH-bH,az0]],camFill,'#334155',1.2,true,{pan,ax0,az0,ax1,az1,yB:yB+kH+bH,yT:yT-kH-bH,h:s.h});
+    });
+  });
+
+  faces.sort((a,b)=>b.z-a.z).forEach(f=>{
+    ctx.beginPath();ctx.moveTo(f.p2[0].x,f.p2[0].y);
+    for(let i=1;i<f.p2.length;i++)ctx.lineTo(f.p2[i].x,f.p2[i].y);
+    ctx.closePath();ctx.fillStyle=f.fill;ctx.fill();
+    if(f.sheen){
+      ctx.save();ctx.clip();ctx.fillStyle='rgba(255,255,255,0.20)';
+      ctx.beginPath();ctx.moveTo(f.p2[0].x,f.p2[0].y);ctx.lineTo((f.p2[0].x+f.p2[1].x)/2,(f.p2[0].y+f.p2[1].y)/2);ctx.lineTo(f.p2[2].x,f.p2[2].y);ctx.lineTo((f.p2[3].x+f.p2[2].x)/2,(f.p2[3].y+f.p2[2].y)/2);ctx.closePath();ctx.fill();ctx.restore();
+    }
+    if(f.stroke){ctx.strokeStyle=f.stroke;ctx.lineWidth=f.lw;ctx.stroke();}
+    if(f.extra){
+      const e=f.extra,pan=e.pan;
+      if(pan.kol){const kx=(e.ax0*0.85+e.ax1*0.15),kz=(e.az0*0.85+e.az1*0.15),kp1=proj(kx,0.08,kz),kp2=proj(kx,-0.08,kz);ctx.beginPath();ctx.moveTo(kp1.x,kp1.y);ctx.lineTo(kp2.x,kp2.y);ctx.strokeStyle='#111';ctx.lineWidth=4;ctx.stroke();}
+      if(pan.menfez){const mp=proj((e.ax0+e.ax1)/2,e.yT-0.18,(e.az0+e.az1)/2);ctx.beginPath();ctx.arc(mp.x,mp.y,8*st.zoom,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,.85)';ctx.fill();ctx.strokeStyle='#334155';ctx.lineWidth=1.5;ctx.stroke();}
+      if(pan.kombi){
+        const rY=Math.min(0.88,Math.max(0.12,(+pan.kombi.ust||40)/(e.h*100)));
+        const rX=pan.kombi.taraf==='sag'?0.72:0.28;
+        const kp=proj(e.ax0+(e.ax1-e.ax0)*rX,e.yT-(e.yT-e.yB)*rY,e.az0+(e.az1-e.az0)*rX);
+        ctx.beginPath();ctx.arc(kp.x,kp.y,9*st.zoom,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#dc2626';ctx.lineWidth=2;ctx.stroke();
+      }
+    }
+  });
+}
+
+function snap3DDataURL(prj){
+  try{const cv=document.createElement('canvas');cv.width=640;cv.height=380;draw3D(cv,prj,{yaw:0.35,pitch:0.16,zoom:1,open:0});return cv.toDataURL('image/png');}
+  catch(e){return '';}
+}
+
+/* ---------- 2D SVG ---------- */
+function cizimSVG(prj,interaktif=false,printMod=false,teklifMod=false){
+  const sys=sistemler.find(s=>s.id===prj.sistemId)||sistemler[0],k=sys.kesim,camFill=CAM_HEX[prj.camRenk]||'rgba(186,230,253,.45)',aluHex=ALU_HEX[prj.aluRenk]||'#475569',cepheler=prj.cepheler||[];
+  if(!cepheler.length)return '';
+  const sc=0.75,padX=14,padT=16,padB=38,gapC=14,maxH=Math.max(...cepheler.map(c=>+c.yuk||150)),H=Math.max(140,Math.round(maxH*sc))+padT+padB;
+  let curX=padX,svg='',no=0;
+
+  cepheler.forEach((c,ci)=>{
+    const cw=Math.max(85,Math.round((+c.gen||100)*sc)),ch=Math.max(100,Math.round((+c.yuk||150)*sc)),cy=padT,camBoy=r1(Math.max(10,(+c.yuk||150)-((prj.perdelik?+k.perdelikPay:0)+(prj.damlalik?+k.damlalikPay:0))-(+k.yukCamFark)));
+    svg+=`<rect x="${curX}" y="${cy}" width="${cw}" height="${ch}" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.2"/><rect x="${curX}" y="${cy}" width="${cw}" height="6" fill="${aluHex}"/><rect x="${curX}" y="${cy+ch-7}" width="${cw}" height="7" fill="${aluHex}"/>`;
+    const N=c.paneller.length,icX=curX+4,icW=cw-8,pw=(icW-(N-1)*2)/N,icY=cy+7,icH=ch-15;
+
+    c.paneller.forEach((p,pi)=>{
+      no++;const{bazaEn,camEn}=panelBazaCamHesap(c,pi,prj,sys),px=icX+pi*(pw+2),sec=interaktif&&seciliCam&&seciliCam.ci===ci&&seciliCam.pi===pi,clk=interaktif?`onclick="camTikla(${ci},${pi})" style="cursor:pointer"`:'';
+      const ok=p.yon==='Sabit'?'✕':(p.yon==='Sol'?(p.tip==='Kanat'?'↳':'←'):(p.tip==='Kanat'?'↲':'→'));
+      let panelShape='';
+      if(p.tip==='Kanat'&&p.yon!=='Sabit'){
+        const d=6,x1=px,x2=px+pw;
+        const pts=p.yon==='Sol'?`${x1},${icY} ${x2-d},${icY+4} ${x2-d},${icY+icH-4} ${x1},${icY+icH}`:`${x1+d},${icY+4} ${x2},${icY} ${x2},${icY+icH} ${x1+d},${icY+icH-4}`;
+        panelShape=`<rect x="${px}" y="${icY}" width="${pw}" height="${icH}" fill="rgba(15,23,42,0.08)" stroke="#94a3b8" stroke-dasharray="2,2" stroke-width="0.6"/><polygon points="${pts}" fill="${sec?'#fef08a':camFill}" stroke="${sec?'#ca8a04':'#1e293b'}" stroke-width="1"/>`;
+      }else{
+        panelShape=`<rect x="${px}" y="${icY}" width="${pw}" height="${icH}" fill="${sec?'#fef08a':camFill}" stroke="${sec?'#ca8a04':'#334155'}" stroke-width="${sec?1.5:0.7}"/>`;
+      }
+
+      let akses='';
+      if(p.kol){const kx=p.yon==='Sağ'?px+pw-5:px+5;akses+=`<rect x="${kx-1.5}" y="${icY+icH/2-8}" width="3" height="16" rx="1" fill="#111"/>`;}
+      if(p.menfez){akses+=`<circle cx="${px+pw/2}" cy="${icY+18}" r="7" fill="#fff" stroke="#334155" stroke-width="1"/><line x1="${px+pw/2-5}" y1="${icY+16}" x2="${px+pw/2+5}" y2="${icY+16}" stroke="#334155" stroke-width="0.8"/><line x1="${px+pw/2-5}" y1="${icY+20}" x2="${px+pw/2+5}" y2="${icY+20}" stroke="#334155" stroke-width="0.8"/>`;}
+      if(p.kombi){
+        const cu=r1(Math.max(2,(+p.kombi.ust)-(+p.kombi.ustPay))),cy2=r1(Math.max(2,(+p.kombi.yan)-(+p.kombi.yanPay)));
+        const rY=Math.min(0.86,Math.max(0.14,(+p.kombi.ust||40)/(+c.yuk||150)));
+        const rX=p.kombi.taraf==='sag'?Math.max(0.2,Math.min(0.82,1-(+p.kombi.yan||20)/camEn)):Math.max(0.18,Math.min(0.8,(+p.kombi.yan||20)/camEn));
+        const dx=px+pw*rX,dy=icY+icH*rY;
+        akses+=`<line x1="${dx}" y1="${icY}" x2="${dx}" y2="${icY+icH}" stroke="#dc2626" stroke-width="0.6" stroke-dasharray="2,2"/><line x1="${px}" y1="${dy}" x2="${px+pw}" y2="${dy}" stroke="#dc2626" stroke-width="0.6" stroke-dasharray="2,2"/><circle cx="${dx}" cy="${dy}" r="6.5" fill="#fff" stroke="#dc2626" stroke-width="1.4"/><text x="${px+pw/2}" y="${dy+14}" text-anchor="middle" font-size="6.5" font-weight="700" fill="#dc2626">Ü:${cu} Y:${cy2}</text>`;
+      }
+
+      svg+=`<g ${clk}>${panelShape}${akses}
+        <text x="${px+4}" y="${icY+11}" font-size="8.5" font-weight="700" fill="#0f172a">${no}</text>
+        <text x="${px+pw/2}" y="${icY+icH-(teklifMod?20:30)}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0f172a">${camEn}×${camBoy}</text>
+        <text x="${px+pw/2}" y="${icY+icH-(teklifMod?5:14)}" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">${ok}</text>
+        ${teklifMod?'':`<text x="${px+pw/2}" y="${icY+icH-3}" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">${bazaEn}</text>`}
+      </g>`;
+    });
+    svg+=`<text x="${curX+cw/2}" y="${cy+ch+14}" text-anchor="middle" font-size="9" font-weight="700">${c.gen}×${c.yuk} cm</text>`;
+    if(ci<cepheler.length-1)svg+=`<text x="${curX+cw+gapC/2}" y="${cy+ch/2}" text-anchor="middle" font-size="9" font-weight="700" fill="#1e88e5">${esc(c.sagAci)}</text>`;
+    curX+=cw+gapC;
+  });
+  const totW=curX+padX-gapC,attr=printMod?`viewBox="0 0 ${totW} ${H}" style="width:100%;max-height:175px;height:auto"`:`width="${totW}" height="${H}" viewBox="0 0 ${totW} ${H}"`;
+  return `<div class="svgWrap" style="${printMod?'border:none;padding:2px':''}"><svg xmlns="http://www.w3.org/2000/svg" ${attr}>${svg}</svg></div>`;
+}
+
+function usttenSVG(prj){
+  let x=0,y=0,ang=0;const pts=[{x,y}],mids=[];
+  (prj.cepheler||[]).forEach((c,i)=>{const len=Math.max(40,(+c.gen||100)/2.2),rad=ang*Math.PI/180,nx=x+Math.cos(rad)*len,ny=y+Math.sin(rad)*len;mids.push({x:(x+nx)/2,y:(y+ny)/2,txt:`${i+1}: ${c.gen} cm`});pts.push({x:nx,y:ny});x=nx;y=ny;if(i<prj.cepheler.length-1){const a=parseFloat(c.sagAci);ang+=!isNaN(a)?(180-Math.abs(a)):90;}});
+  const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y),minX=Math.min(...xs)-28,maxX=Math.max(...xs)+28,minY=Math.min(...ys)-24,maxY=Math.max(...ys)+24;
+  return `<svg viewBox="${minX} ${minY} ${maxX-minX} ${maxY-minY}" style="width:100%;max-height:200px;background:#fff"><path d="${pts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ')}" fill="none" stroke="#1e88e5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${mids.map(m=>`<text x="${m.x}" y="${m.y-6}" text-anchor="middle" font-size="9" font-weight="700" fill="#dc2626">${m.txt}</text>`).join('')}</svg>`;
+}
+
+/* ---------- NAVİGASYON ---------- */
+function setHdr(t,geri=null,sagT='',sagF=null){$('baslik').textContent=t;const g=$('geriBtn'),s=$('sagBtn');if(geri){g.style.display='inline-block';g.onclick=geri;}else g.style.display='none';if(sagT&&sagF){s.style.display='inline-block';s.textContent=sagT;s.onclick=sagF;}else s.style.display='none';}
+function renderNav(a){$('navRoot').innerHTML=`<nav class="nav"><button class="${a==='home'?'aktif':''}" onclick="git('home')"><span class="nIco">🏠</span>Ana Sayfa</button><button class="${a==='cari'?'aktif':''}" onclick="git('cari')"><span class="nIco">👥</span>Cariler</button><button onclick="baslatWiz()"><span class="nIco">⊕</span>Yeni Proje</button><button class="${a==='sis'?'aktif':''}" onclick="git('sis')"><span class="nIco">📐</span>Sistemler</button><button class="${a==='ayar'?'aktif':''}" onclick="git('ayar')"><span class="nIco">⚙️</span>Ayarlar</button></nav>`;}
+function git(s){sekme=s;aktifCariId=null;aktifPrjId=null;aktifSisId=null;wiz=null;seciliCam=null;fabAcik=false;pdfView=null;render();}
+function kapatM(){$('modalRoot').innerHTML='';}
+function render(){
+  $('modalRoot').innerHTML='';$('sheetRoot').innerHTML='';$('fabRoot').innerHTML='';
+  if(pdfView){renderPdfView();return;}if(wiz){renderWiz();return;}if(aktifPrjId){renderProjeDetay();return;}if(aktifCariId){renderCariDetay();return;}if(aktifSisId){renderSistemDetay();return;}
+  if(sekme==='home')renderHome();else if(sekme==='cari')renderCariler();else if(sekme==='projeler')renderProjeler();else if(sekme==='sis')renderSistemler();else renderAyar();
+}
+
+/* ---------- ANA SAYFA, PROJELER, CARİLER ---------- */
+function renderHome(){
+  setHdr(ayar.firma||'PASİNLER YAPI');renderNav('home');
+  const bek=projeler.filter(p=>p.durum==='Bekleyen').length,ure=projeler.filter(p=>p.durum==='Üretimde').length,tam=projeler.filter(p=>p.durum==='Tamamlandı').length,topT=projeler.reduce((a,p)=>a+hesaplaProje(p).genelToplam,0);
+  $('app').innerHTML=`<div class="kart" style="display:flex;align-items:center;gap:12px"><div style="width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px">${esc((ayar.firma||'P')[0].toUpperCase())}</div><div><b style="font-size:16px">${esc(ayar.firma)}</b><div class="kucuk">${esc(ayar.yetkili)} · ${esc(ayar.tel)}</div></div></div>
+  <div class="dashGrid"><div class="dashK c1" onclick="listeFiltre='Bekleyen';sekme='projeler';render()"><b>Bekleyen<br>Projeler</b><span>${bek}</span></div><div class="dashK c2" onclick="listeFiltre='Üretimde';sekme='projeler';render()"><b>Üretimde<br>Projeler</b><span>${ure}</span></div><div class="dashK c3" onclick="listeFiltre='Tamamlandı';sekme='projeler';render()"><b>Tamamlanmış<br>Projeler</b><span>${tam}</span></div><div class="dashK c4" onclick="listeFiltre='Tümü';sekme='projeler';render()"><b>Tüm Projeler &<br>Cam Siparişleri</b><span>${projeler.length}</span></div></div>
+  <div class="dashK c5" style="min-height:66px;flex-direction:row;align-items:center" onclick="listeFiltre='Tümü';sekme='projeler';render()"><b>Toplam Yapılan İşler</b><span>${para(topT)}</span></div>`;
+}
+function renderProjeler(){
+  setHdr('Projeler',()=>git('home'),'+ Yeni',()=>baslatWiz());renderNav('home');
+  const lst=listeFiltre==='Tümü'?projeler:projeler.filter(p=>p.durum===listeFiltre);
+  let tT=0,tK=0,tA=0;lst.forEach(p=>{const h=hesaplaProje(p);tT+=h.genelToplam;tK+=h.kazanc;tA+=h.toplamAlan;});
+  $('app').innerHTML=`<div class="maviBaslik"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="kucuk" style="color:rgba(255,255,255,.85)">Toplam (${listeFiltre})</div><b style="font-size:20px">${para(tT)}</b></div><div style="text-align:right"><div class="kucuk" style="color:rgba(255,255,255,.85)">${lst.length} Adet / ${m2F(tA)}</div><b>Kazanç: ${para(tK)}</b></div></div></div>
+  ${lst.length?lst.map(p=>{const c=cariler.find(x=>x.id===p.cariId),h=hesaplaProje(p);return `<div class="kart" onclick="aktifPrjId='${esc(p.id)}';render()" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center"><div><b>${esc(c?c.ad:(p.musteriAd||'Müşteri'))} · ${esc(p.ad)}</b><div class="kucuk">${esc(musteriSistemAdi(h.sys))} · ${esc(p.camRenk)} / ${m2F(h.toplamAlan)} · ${esc(p.durum)}</div><div style="margin-top:4px;font-size:13px">Tutar: <b>${para(h.genelToplam)}</b> · Kazanç: <b style="color:var(--grn)">${para(h.kazanc)}</b></div></div><span>›</span></div>`;}).join(''):'<div class="kart kucuk">Proje yok.</div>'}`;
+}
+function cariBakiye(cid){const c=cariler.find(x=>x.id===cid);if(!c)return 0;return projeler.filter(p=>p.cariId===cid).reduce((a,p)=>a+(hesaplaProje(p).genelToplam-(+p.onOdeme||0)),0)+(c.hareketler||[]).reduce((a,h)=>a+(h.tip==='alacak'?+h.tutar:-+h.tutar),0);}
+function renderCariler(){
+  setHdr('Cariler',null,'+ Cari Ekle',()=>cariModal());renderNav('cari');
+  const topAlc=cariler.reduce((a,c)=>a+cariBakiye(c.id),0);
+  $('app').innerHTML=`<div class="maviBaslik"><input id="cAra" type="search" placeholder="Cari Ara..." style="margin-bottom:8px"><div style="display:flex;justify-content:space-between"><div><div class="kucuk" style="color:rgba(255,255,255,.85)">Toplam Alacak</div><b style="font-size:19px">${para(topAlc)}</b></div><div style="text-align:right"><div class="kucuk" style="color:rgba(255,255,255,.85)">Cari Sayısı</div><b style="font-size:19px">${cariler.length}</b></div></div></div><div id="cLst"></div>`;
+  const ciz=()=>{const q=$('cAra').value.trim().toLocaleLowerCase('tr-TR'),lst=q?cariler.filter(c=>(c.ad||'').toLocaleLowerCase('tr-TR').includes(q)||(c.tel||'').includes(q)):cariler;$('cLst').innerHTML=lst.length?lst.map(c=>`<div class="kart" onclick="aktifCariId='${esc(c.id)}';render()" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center"><div><b>${esc(c.ad)}</b><div class="kucuk">${esc(c.tel||'Tel yok')}</div></div><div style="text-align:right"><b style="color:var(--grn)">${para(cariBakiye(c.id))}</b><div class="kucuk">Toplam Alacak</div></div></div>`).join(''):'<div class="kart kucuk">Henüz cari yok.</div>';};
+  ciz();$('cAra').oninput=ciz;
+}
+function renderCariDetay(){
+  const c=cariler.find(x=>x.id===aktifCariId);if(!c){aktifCariId=null;render();return;}
+  setHdr('Cari Detay',()=>{aktifCariId=null;render();},'Düzenle',()=>cariModal(c.id));renderNav('cari');
+  const prjSay=projeler.filter(p=>p.cariId===c.id).length,telT=(c.tel||'').replace(/[^\d+]/g,'');
+  $('app').innerHTML=`<div class="kart" style="background:#555;color:#fff"><div style="display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:17px">${esc(c.ad)}</b><div>${esc(c.tel||'')}</div><div class="kucuk" style="color:#ddd">${esc(c.adres||'')}</div></div><div style="text-align:right"><div class="kucuk" style="color:#ddd">Toplam Alacak</div><b style="font-size:18px">${para(cariBakiye(c.id))}</b></div></div></div>
+  <button class="kart" style="width:100%;text-align:left;border-left:5px solid #6ec071;font-weight:700" onclick="listeFiltre='Tümü';aktifCariId=null;sekme='projeler';render()">📋 Balkon İşlerini Görüntüle (${prjSay})</button>
+  <button class="kart" style="width:100%;text-align:left;border-left:5px solid #5c6bc0;font-weight:700" onclick="cariHareketModal('${esc(c.id)}','alacak')">➕ Diğer Alacak Ekle</button>
+  <button class="kart" style="width:100%;text-align:left;border-left:5px solid #e57373;font-weight:700" onclick="cariHareketModal('${esc(c.id)}','odeme')">💲 Ödeme Ekle</button>
+  ${telT?`<a href="tel:${esc(telT)}" style="display:block;text-align:center;background:var(--grn);color:#fff;padding:12px;border-radius:10px;text-decoration:none;font-weight:700">📞 Ara</a>`:''}
+  <div class="kart" style="margin-top:10px"><div class="kBaslik yesil">Cari Ekstre</div>${(c.hareketler||[]).length?c.hareketler.map(h=>`<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #f1f5f9"><span>${esc(h.aciklama)} (${trT(h.tarih)})</span><b style="color:${h.tip==='odeme'?'var(--grn)':'var(--red)'}">${h.tip==='odeme'?'-':'+'}${para(h.tutar)}</b></div>`).join(''):'<div class="kucuk">Ek hareket yok.</div>'}</div>`;
+}
+function cariModal(id=null,onDone=null){
+  const c=id?cariler.find(x=>x.id===id):{id:null,ad:'',tel:'',adres:'',hareketler:[]};
+  $('modalRoot').innerHTML=`<div class="modalBg" onclick="if(event.target===this)kapatM()"><div class="modal"><div class="modalHdr"><span>${id?'Cari Düzenle':'Yeni Cari'}</span><span style="cursor:pointer" onclick="kapatM()">✕</span></div><label>Ad Soyad *</label><input id="cm_ad" value="${esc(c.ad)}"><label>Telefon</label><input id="cm_tel" type="tel" value="${esc(c.tel)}"><label>Adres</label><input id="cm_adr" value="${esc(c.adres)}"><div class="satir" style="margin-top:12px">${id?`<button class="btnR" id="cmSil">Sil</button>`:''}<button class="btn" style="flex:2" id="cmOk">KAYDET</button></div></div></div>`;
+  if($('cmSil'))$('cmSil').onclick=()=>{cariler=cariler.filter(x=>x.id!==id);saveC();aktifCariId=null;kapatM();render();};
+  $('cmOk').onclick=()=>{const ad=$('cm_ad').value.trim();if(!ad){alert('Ad girin.');return;}const obj=Object.assign({},c,{id:id||('c_'+Date.now()),ad,tel:$('cm_tel').value.trim(),adres:$('cm_adr').value.trim()});if(id){const i=cariler.findIndex(x=>x.id===id);cariler[i]=obj;}else cariler.unshift(obj);saveC();kapatM();if(onDone)onDone(obj);else render();};
+}
+function cariHareketModal(cid,tip){
+  $('modalRoot').innerHTML=`<div class="modalBg" onclick="if(event.target===this)kapatM()"><div class="modal"><div class="modalHdr"><span>${tip==='odeme'?'Ödeme Ekle':'Alacak Ekle'}</span><span style="cursor:pointer" onclick="kapatM()">✕</span></div><label>Tutar (₺)</label><input id="ch_t" type="number" inputmode="decimal"><label>Açıklama</label><input id="ch_a" value="${tip==='odeme'?'Tahsilat':'Ek İş'}"><button class="btn" style="width:100%;margin-top:12px" id="chOk">KAYDET</button></div></div>`;
+  $('chOk').onclick=()=>{const c=cariler.find(x=>x.id===cid);if(!c)return;c.hareketler=c.hareketler||[];c.hareketler.unshift({tip,tutar:+$('ch_t').value||0,aciklama:$('ch_a').value,tarih:bugun()});saveC();kapatM();render();};
+}
+
+/* ---------- SİSTEMLER, ÜRÜNLER & KESİM AYARLARI ---------- */
+function renderSistemler(){
+  setHdr('Balkon Sistemleri',null,'+ Ekle',()=>yeniSistemModal());renderNav('sis');
+  $('app').innerHTML=sistemler.map(s=>`<div class="kart" onclick="aktifSisId='${esc(s.id)}';render()" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center"><div><b>${esc(s.ad)}</b><div class="kucuk">${esc(s.camKal)} · Yük. -${s.kesim.yukCamFark} cm · Duvar -${s.kesim.duvarPay} cm · Ara -${s.kesim.camBosluk} cm</div></div><span>›</span></div>`).join('');
+}
+function yeniSistemModal(){
+  $('modalRoot').innerHTML=`<div class="modalBg" onclick="if(event.target===this)kapatM()"><div class="modal"><div class="modalHdr"><span>Yeni Sistem</span><span style="cursor:pointer" onclick="kapatM()">✕</span></div><label>Sistem Adı</label><input id="ns_ad" placeholder="ör. 8 mm Katlanır"><label>Cam Kalınlığı</label><input id="ns_ck" value="8 mm"><button class="btn" style="width:100%;margin-top:12px" id="nsOk">Oluştur</button></div></div>`;
+  $('nsOk').onclick=()=>{const ad=$('ns_ad').value.trim();if(!ad){alert('Ad girin.');return;}const y=JSON.parse(JSON.stringify(sistemler[0]));y.id='sys_'+Date.now();y.ad=ad;y.camKal=$('ns_ck').value;sistemler.push(y);saveS();kapatM();aktifSisId=y.id;render();};
+}
+function renderSistemDetay(){
+  const s=sistemler.find(x=>x.id===aktifSisId);if(!s){aktifSisId=null;render();return;}
+  setHdr(s.ad,()=>{aktifSisId=null;render();},'Kesim Ayarları',()=>kesimAyarlariModal(s.id));renderNav('sis');
+  $('app').innerHTML=`<button class="btnR" style="width:100%;margin-bottom:10px;padding:13px" onclick="kesimAyarlariModal('${esc(s.id)}')">✂️ KESİM AYARLARI (cm Düşme Payları)</button>
+    <div class="kart"><div class="satir" style="align-items:flex-end"><div><label>İşçilik (₺/m²)</label><input id="sd_isc" type="number" value="${s.iscilikM2}"></div><div><label>Toplu Alü. (₺/kg)</label><input id="sd_akg" type="number" placeholder="ör. 180"></div><button class="btn" id="sd_uyg" style="padding:10px 12px">Uygula</button></div></div>
+    <div class="urunGrid">${s.urunler.map((u,i)=>`<div class="urunKart" onclick="urunDuzenleModal('${esc(s.id)}',${i})">${profilGorsel(u,48)}<b>${esc(u.ad)}</b><div><span class="fiy">${para(u.fiyat)}</span> <span class="kucuk">/${u.metreHesap?'mt':u.birim}</span></div>${u.tip==='alu'?`<div class="kg">${u.kgmt} kg/mt</div>`:(u.secili?`<div class="kg">${esc(u.secili)}</div>`:'')}</div>`).join('')}</div>`;
+  $('sd_isc').onchange=e=>{s.iscilikM2=+e.target.value||0;saveS();};
+  $('sd_uyg').onclick=()=>{const v=+$('sd_akg').value;if(!(v>0)){alert('Kg fiyatı girin.');return;}s.urunler.forEach(u=>{if(u.tip==='alu'){u.fiyat=v;if(u.fiyatlar)Object.keys(u.fiyatlar).forEach(rk=>u.fiyatlar[rk]=v);}});saveS();alert('Güncellendi.');renderSistemDetay();};
+}
+function urunDuzenleModal(sid,idx){
+  const s=sistemler.find(x=>x.id===sid),u=s.urunler[idx];if(!u)return;
+  const fO=u.fiyatlar||{};
+  $('modalRoot').innerHTML=`<div class="modalBg" onclick="if(event.target===this)kapatM()"><div class="modal"><div class="modalHdr"><span>Ürün Düzenle</span><span style="cursor:pointer" onclick="kapatM()">✕</span></div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><div id="ud_img">${profilGorsel(u,60)}</div><div style="flex:1"><label style="margin-top:0">Adı</label><input id="ud_ad" value="${esc(u.ad)}"><div class="satir" style="margin-top:6px"><button class="btn2" style="flex:1;padding:7px;font-size:12px" id="ud_fb">📷 Fotoğraf</button>${u.foto?`<button class="btnR" style="padding:7px 10px;font-size:12px" id="ud_fs">Kaldır</button>`:''}</div><input id="ud_fi" type="file" accept="image/*" style="display:none"></div></div>
+    ${u.tip==='alu'?`<label>Ağırlık (kg/mt)</label><input id="ud_kg" type="number" step="0.001" value="${u.kgmt}"><div class="chkRow"><span>Metreye Göre Hesapla</span><input id="ud_mh" type="checkbox" ${u.metreHesap?'checked':''}></div>`:''}
+    <label>Ana Fiyat (₺ / ${u.tip==='alu'?'kg veya mt':u.birim})</label><input id="ud_fy" type="number" step="any" value="${u.fiyat}">
+    <label>Seçenekler (virgülle ayırın)</label><input id="ud_sec" value="${esc((u.secenekler||[]).join(', '))}">
+    ${u.tip==='alu'?`<div class="satir"><div><label>Siyah</label><input id="ud_f_Siyah" type="number" step="any" value="${fO['Siyah']??u.fiyat}"></div><div><label>Bronz</label><input id="ud_f_Bronz" type="number" step="any" value="${fO['Bronz']??u.fiyat}"></div></div><div class="satir"><div><label>Antrasit</label><input id="ud_f_Antrasit" type="number" step="any" value="${fO['Antrasit Gri']??u.fiyat}"></div><div><label>Beyaz</label><input id="ud_f_Beyaz" type="number" step="any" value="${fO['Beyaz']??u.fiyat}"></div></div><div class="satir"><div><label>Eloksal</label><input id="ud_f_Eloksal" type="number" step="any" value="${fO['Eloksal']??u.fiyat}"></div><div><label>Ahşap</label><input id="ud_f_Ahşap" type="number" step="any" value="${fO['Ahşap']??u.fiyat}"></div></div>`:''}
+    <div class="satir" style="margin-top:12px"><button class="btnR" style="flex:1" onclick="kapatM()">İPTAL</button><button class="btn" style="flex:1" id="ud_kay">KAYDET</button></div>
+  </div></div>`;
+  let yf=u.foto||'';
+  $('ud_fb').onclick=()=>$('ud_fi').click();
+  $('ud_fi').onchange=e=>{const f=e.target.files[0];if(!f)return;kucultFoto(f,160,0.72,d=>{yf=d;$('ud_img').innerHTML=`<img src="${d}" style="width:60px;height:60px;object-fit:contain;border-radius:6px">`;});};
+  if($('ud_fs'))$('ud_fs').onclick=()=>{yf='';u.foto='';$('ud_img').innerHTML=profilGorsel(u,60);};
+  $('ud_kay').onclick=()=>{
+    u.ad=$('ud_ad').value.trim()||u.ad;u.fiyat=+$('ud_fy').value||0;u.foto=yf;
+    const secs=$('ud_sec').value.split(',').map(x=>x.trim()).filter(Boolean);u.secenekler=secs;if(secs.length&&!secs.includes(u.secili))u.secili=secs[0];
+    if(u.tip==='alu'){u.kgmt=+$('ud_kg').value||0;u.metreHesap=$('ud_mh').checked;u.fiyatlar={'Siyah':+$('ud_f_Siyah').value||u.fiyat,'Bronz':+$('ud_f_Bronz').value||u.fiyat,'Antrasit Gri':+$('ud_f_Antrasit').value||u.fiyat,'Beyaz':+$('ud_f_Beyaz').value||u.fiyat,'Eloksal':+$('ud_f_Eloksal').value||u.fiyat,'Ahşap':+$('ud_f_Ahşap').value||u.fiyat};}
+    saveS();kapatM();renderSistemDetay();
+  };
+}
+function kesimAyarlariModal(sid){
+  const s=sistemler.find(x=>x.id===sid),k=s.kesim;
+  const lst=[['yukCamFark','Yükseklikten Cam Düşümü (cm)'],['duvarPay','Duvar / Bitim Kenar Payı (cm)'],['kose90Pay','90° Köşe Düşümü (cm)'],['kose135Pay','135° Köşe Düşümü (cm)'],['camBosluk','Camlar Arası Boşluk (cm)'],['kombiUstPay','Kombi Üstten Cam Payı (cm)'],['kombiYanPay','Kombi Yandan Cam Payı (cm)'],['maxKanat','Max Kanat Eni (cm)'],['minBoy','Minimum Boy (cm)'],['yanDikmeYukFark','Yan Dikme Boy Düşümü (cm)'],['camFitilFark','Cam - Fitil Boy Farkı (cm)'],['basBitBazaCamFark','Bitim Baza-Cam Farkı (cm)'],['ortaBazaCamFark','Orta Baza-Cam Farkı (cm)'],['koseBazaCamFark','Köşe Baza-Cam Farkı (cm)'],['ispanAcilirPay','İspanyolet Açılır Pay (cm)'],['ispanYaniPay','İspanyolet Yanı Pay (cm)'],['perdelikPay','Perdelik Payı (cm)'],['damlalikPay','Damlalık Payı (cm)']];
+  $('modalRoot').innerHTML=`<div class="modalBg" onclick="if(event.target===this)kapatM()"><div class="modal"><div class="modalHdr"><span>${esc(s.ad)} – Kesim Ayarları (cm)</span><span style="cursor:pointer" onclick="kapatM()">✕</span></div>
+    <div id="kTest" class="kart" style="background:#e3f2fd;font-size:12px"></div>
+    ${lst.map(([key,lbl])=>`<div class="kesimRow"><div class="sol">${lbl}</div><input id="ka_${key}" type="number" step="0.1" value="${k[key]??0}"></div>`).join('')}
+    <button class="btn" style="width:100%;margin-top:12px" id="kaKay">✓ KAYDET</button>
+  </div></div>`;
+  const testHes=()=>{const d=id=>+($('ka_'+id).value)||0,cEn=r1((300-2*d('duvarPay')-5*d('camBosluk'))/6),cBoy=r1(150-d('yukCamFark'));$('kTest').innerHTML=`<b>Canlı Test (300 × 150 cm, 6 eşit cam):</b><br>Cam: <b>${cmF(cEn)} × ${cmF(cBoy)}</b> · Bitim Baza: <b>${cmF(r1(cEn-d('basBitBazaCamFark')))}</b> · Orta Baza: <b>${cmF(r1(cEn-d('ortaBazaCamFark')))}</b>`;};
+  testHes();lst.forEach(([key])=>$('ka_'+key).oninput=testHes);
+  $('kaKay').onclick=()=>{lst.forEach(([key])=>k[key]=+$('ka_'+key).value||0);saveS();kapatM();render();};
+}
+
+/* ---------- PROJE OLUŞTURMA SİHİRBAZI ---------- */
+function baslatWiz(editPrj=null){
+  wiz=editPrj?{step:1,editId:editPrj.id,prj:JSON.parse(JSON.stringify(editPrj))}:{
+    step:1,editId:null,
+    prj:{id:'p_'+Date.now(),sistemId:sistemler[0].id,aluRenk:'Antrasit Gri',camRenk:'FÜME',ispanyolet:false,damlalik:false,perdelik:false,montaj:true,camsiz:false,miktar:1,m2Fiyat:4500,cepheler:[],secimler:{},defterFoto:'',yerFotolari:[],cariId:(cariler[0]?cariler[0].id:''),musteriAd:'',musteriTel:'',sistemNot:'',ad:'',olcuAlan:ayar.yetkili||'',onOdeme:0,tarih:bugun(),durum:'Bekleyen'}
+  };
+  seciliCam=null;pdfView=null;viewMode='2d';st3d={yaw:0.35,pitch:0.16,zoom:1,open:0};render();
+}
+
+function renderWiz(){
+  const p=wiz.prj,st=wiz.step;$('navRoot').innerHTML='';
+  setHdr(st===1?'Proje Oluştur':st===2?'Cepheler (cm)':st===3?'Cam Çizimi (Tıklayıp Düzenle)':'Projeyi Tamamla',()=>{if(st>1){wiz.step--;render();}else{wiz=null;render();}});
+
+  if(st===1){
+    $('app').innerHTML=`<div class="kart"><div class="kBaslik">SİSTEM ÖZELLİKLERİ</div>
+      <label>Balkon Sistemi</label><select id="w_sis">${sistemler.map(s=>`<option value="${esc(s.id)}" ${p.sistemId===s.id?'selected':''}>${esc(s.ad)}</option>`).join('')}</select>
+      <label>ALM. RENGİ</label><div class="chipRow">${RENK_A.map(r=>`<span class="chip ${p.aluRenk===r?'aktif':''}" data-alu="${r}">${r}</span>`).join('')}</div>
+      <label>CAM RENGİ</label><div class="chipRow">${RENK_C.map(r=>`<span class="chip ${p.camRenk===r?'aktif':''}" data-cam="${r}">${r}</span>`).join('')}</div>
+      <label>DİĞER</label>
+      <div class="chkRow"><span>İspanyolet Kol</span><input id="w_isp" type="checkbox" ${p.ispanyolet?'checked':''}></div>
+      <div class="chkRow"><span>Harici Damlalık</span><input id="w_dam" type="checkbox" ${p.damlalik?'checked':''}></div>
+      <div class="chkRow"><span>Perdelik Ayar Profili</span><input id="w_per" type="checkbox" ${p.perdelik?'checked':''}></div>
+      <div class="chkRow"><span>Montaj Dahil</span><input id="w_mon" type="checkbox" ${p.montaj?'checked':''}></div>
+      <div class="chkRow"><span>Camsız Hesapla</span><input id="w_csiz" type="checkbox" ${p.camsiz?'checked':''}></div>
+    </div>`;
+    document.querySelectorAll('[data-alu]').forEach(el=>el.onclick=()=>{p.aluRenk=el.dataset.alu;renderWiz();});
+    document.querySelectorAll('[data-cam]').forEach(el=>el.onclick=()=>{p.camRenk=el.dataset.cam;renderWiz();});
+    $('w_isp').onchange=e=>p.ispanyolet=e.target.checked;$('w_dam').onchange=e=>p.damlalik=e.target.checked;$('w_per').onchange=e=>p.perdelik=e.target.checked;$('w_mon').onchange=e=>p.montaj=e.target.checked;$('w_csiz').onchange=e=>p.camsiz=e.target.checked;
+  }else if(st===2){
+    $('app').innerHTML=`<div class="kart"><div class="kBaslik yesil">FİYATLAR</div><div class="satir"><div><label>Miktar</label><input id="w_mik" type="number" value="${p.miktar}"></div><div><label>M2 Satış Fiyatı (₺)</label><input id="w_m2" type="number" value="${p.m2Fiyat}"></div></div></div>
+      <div class="kart"><div class="kBaslik yesil"><span>CEPHE ÖLÇÜLERİ (cm)</span><button class="hdrBtn" id="dfBtn" style="background:rgba(255,255,255,.28)">📷 Defterden Aktar</button></div>
+        ${p.defterFoto?`<div style="margin-bottom:8px;text-align:center"><img src="${p.defterFoto}" style="max-width:100%;max-height:160px;border-radius:8px"></div>`:''}
+        ${p.cepheler.map((c,i)=>`<div class="kart" style="background:#cbd5e1;display:flex;justify-content:space-between;align-items:center"><div><b>${c.gen} × ${c.yuk} cm</b> · ${c.paneller.length} Cam<div class="kucuk" style="color:#1e293b">Sol: ${esc(c.solAci)} · Sağ: ${esc(c.sagAci)}</div></div><button class="btnR" style="padding:6px 10px" data-csil="${i}">🗑</button></div>`).join('')}
+        <button class="btnG" style="width:100%" id="cepheAcBtn">CEPHE EKLE (cm)</button>
+      </div>`;
+    $('w_mik').oninput=e=>p.miktar=Math.max(1,+e.target.value||1);$('w_m2').oninput=e=>p.m2Fiyat=+e.target.value||0;
+    $('cepheAcBtn').onclick=()=>cepheEkleModal();$('dfBtn').onclick=()=>defterModal();
+    document.querySelectorAll('[data-csil]').forEach(b=>b.onclick=()=>{p.cepheler.splice(+b.dataset.csil,1);renderWiz();});
+  }else if(st===3){
+    $('app').innerHTML=`<div class="tabs"><button class="${viewMode==='2d'?'aktif':''}" id="tab2d">📐 2D Ölçü (cm)</button><button class="${viewMode==='3d'?'aktif':''}" id="tab3d">🧊 3D Görünüm</button></div>
+      ${viewMode==='2d'?`${cizimSVG(p,true,false,false)}<div class="kucuk" style="margin:6px 0">💡 Herhangi bir camın üzerine dokunarak <b>Kol, Menfez, Kombi</b> ekleyebilir, yönünü veya enini ayarlayabilirsiniz.</div><button class="btn" style="width:100%;background:#7986cb" id="ustBtn">ÜSTTEN GÖRÜNÜŞ</button>`:`<canvas id="cv3d" class="canvas3d"></canvas><div class="satir" style="margin-top:8px"><button class="btn" style="flex:1.5" id="ac3d">${st3d.open>0.5?'🔒 Kapat':'🪟 Camları Aç'}</button><button class="btn2" id="zIn">+</button><button class="btn2" id="zOut">−</button><button class="btn2" id="rst3d">🔄</button></div>`}`;
+    $('tab2d').onclick=()=>{viewMode='2d';renderWiz();};$('tab3d').onclick=()=>{viewMode='3d';seciliCam=null;renderWiz();};
+    if(viewMode==='2d'){$('ustBtn').onclick=()=>usttenModal();if(seciliCam)renderCamSheet();}else init3DCanvas(p,'cv3d');
+  }else if(st===4){
+    const h=hesaplaProje(p);p.yerFotolari=p.yerFotolari||[];
+    const secCari=cariler.find(x=>x.id===p.cariId);
+    if(secCari&&!p.musteriTel) p.musteriTel=secCari.tel||'';
+    if(secCari&&!p.musteriAd) p.musteriAd=secCari.ad||'';
+    $('app').innerHTML=`<div class="kart"><div class="kBaslik" style="background:#64748b">ÖZET</div>
+      <div style="display:flex;justify-content:space-between"><span>Balkon Alanı</span><b>${m2F(h.toplamAlan)}</b></div>
+      <div style="display:flex;justify-content:space-between"><span>M2 Satış Fiyatı</span><b>${para(h.m2Fiyat)}</b></div>
+      <div style="display:flex;justify-content:space-between;font-size:16px;margin:6px 0"><b>GENEL TOPLAM</b><b>${para(h.genelToplam)}</b></div>
+      <button class="btn" style="width:100%;background:#7986cb" id="malG">MALİYET GÖSTER</button>
+    </div>
+    <div class="kart"><div class="kBaslik">MÜŞTERİ / CARİ BİLGİLERİ</div>
+      <div class="satir"><div style="flex:4"><select id="w_car"><option value="">-- Kayıtlı Cari Seç (Opsiyonel) --</option>${cariler.map(c=>`<option value="${esc(c.id)}" ${p.cariId===c.id?'selected':''}>${esc(c.ad)}</option>`).join('')}</select></div><button class="btn2" style="flex:1" id="wYeniCari">+</button></div>
+      <div class="satir"><div><label>Müşteri Adı (Teklifte Görünür)</label><input id="w_mad" value="${esc(p.musteriAd||'')}" placeholder="Ad Soyad"></div><div><label>Müşteri Telefonu</label><input id="w_mtel" type="tel" value="${esc(p.musteriTel||'')}" placeholder="05xx xxx xx xx"></div></div>
+    </div>
+    <div class="kart"><div class="kBaslik yesil">PROJE, NOT & YERİN FOTOĞRAFLARI</div>
+      <label>Proje Adı *</label><input id="w_pad" value="${esc(p.ad)}" placeholder="ör. Salon Balkonu">
+      <label>Sistem Açıklaması / Teklif Notu (Müşteri Teklifinde Çıkar)</label>
+      <textarea id="w_snot" rows="2" placeholder="ör. 8mm temperli cam, alüminyum fitilli, su sızdırmazlık dahil...">${esc(p.sistemNot||'')}</textarea>
+      <div class="satir"><div><label>Ölçüyü Alan</label><input id="w_oal" value="${esc(p.olcuAlan)}"></div><div><label>Ön Ödeme (₺)</label><input id="w_oon" type="number" value="${p.onOdeme}"></div></div>
+      <label>Tarih</label><input id="w_tar" type="date" value="${p.tarih}">
+      <label>Yerin Fotoğrafları (${p.yerFotolari.length})</label>
+      <button class="btn" style="width:100%" id="yfKam">📸 Fotoğraf Çek / Ekle</button>
+      <input id="yfInp" type="file" accept="image/*" capture="environment" multiple style="display:none">
+      <div class="fotoGrid">${p.yerFotolari.map((src,i)=>`<div class="fotoItem"><img src="${src}" data-fbuy="${i}"><button class="fotoSil" data-fsil="${i}">✕</button></div>`).join('')}</div>
+    </div>`;
+    $('malG').onclick=()=>alert(`Toplam Maliyet: ${para(h.toplamMaliyet)}\nCam: ${para(h.camMal)}\nAlüminyum: ${h.aluKg.toFixed(2)} kg (${para(h.aluMal)})\nKazanç: ${para(h.kazanc)}`);
+    $('wYeniCari').onclick=()=>cariModal(null,nc=>{p.cariId=nc.id;p.musteriAd=nc.ad;p.musteriTel=nc.tel||'';renderWiz();});
+    $('w_car').onchange=e=>{p.cariId=e.target.value;const sc=cariler.find(x=>x.id===p.cariId);if(sc){p.musteriAd=sc.ad;p.musteriTel=sc.tel||'';renderWiz();}};
+    $('w_mad').oninput=e=>p.musteriAd=e.target.value;$('w_mtel').oninput=e=>p.musteriTel=e.target.value;
+    $('w_pad').oninput=e=>p.ad=e.target.value;$('w_snot').oninput=e=>p.sistemNot=e.target.value;$('w_oal').oninput=e=>p.olcuAlan=e.target.value;$('w_oon').oninput=e=>p.onOdeme=+e.target.value||0;$('w_tar').onchange=e=>p.tarih=e.target.value;
+    $('yfKam').onclick=()=>$('yfInp').click();
+    $('yfInp').onchange=e=>{[...e.target.files].forEach(f=>kucultFoto(f,720,0.68,d=>{p.yerFotolari.push(d);renderWiz();}));};
+    document.querySelectorAll('[data-fsil]').forEach(b=>b.onclick=()=>{p.yerFotolari.splice(+b.dataset.fsil,1);renderWiz();});
+    document.querySelectorAll('[data-fbuy]').forEach(img=>img.onclick=()=>fotoBuyutModal(img.src));
+  }
+  $('navRoot').innerHTML=`<div class="wizBar"><button id="wPrev">${st===1?'✕ İPTAL':'← GERİ'}</button><div class="dots">${[1,2,3,4].map(n=>`<span class="${st===n?'aktif':''}"></span>`).join('')}</div><button id="wNext">${st===4?'KAYDET ✓':'İLERİ →'}</button></div>`;
+  $('wPrev').onclick=()=>{if(st>1){wiz.step--;render();}else{wiz=null;render();}};
+  $('wNext').onclick=()=>{
+    if(st===1){p.sistemId=$('w_sis').value;wiz.step=2;render();}
+    else if(st===2){if(!p.cepheler.length){alert('En az 1 cephe ekleyin.');return;}wiz.step=3;render();}
+    else if(st===3){wiz.step=4;seciliCam=null;render();}
+    else{if(!p.ad.trim())p.ad='Proje '+(projeler.length+1);if(wiz.editId){const i=projeler.findIndex(x=>x.id===wiz.editId);projeler[i]=p;}else projeler.unshift(p);saveP();aktifPrjId=p.id;wiz=null;render();}
+  };
+}
+
+function init3DCanvas(prj,cid){
+  const cv=$(cid);if(!cv)return;draw3D(cv,prj,st3d);let drag=false,lx=0,ly=0;
+  const start=(x,y)=>{drag=true;lx=x;ly=y;},move=(x,y)=>{if(!drag)return;st3d.yaw+=(x-lx)*0.01;st3d.pitch=Math.max(-0.45,Math.min(0.9,st3d.pitch+(y-ly)*0.008));lx=x;ly=y;draw3D(cv,prj,st3d);};
+  cv.onmousedown=e=>start(e.clientX,e.clientY);window.onmousemove=e=>move(e.clientX,e.clientY);window.onmouseup=()=>drag=false;
+  cv.ontouchstart=e=>{if(e.touches[0])start(e.touches[0].clientX,e.touches[0].clientY);};cv.ontouchmove=e=>{e.preventDefault();if(e.touches[0])move(e.touches[0].clientX,e.touches[0].clientY);};cv.ontouchend=()=>drag=false;
+  if($('zIn'))$('zIn').onclick=()=>{st3d.zoom=Math.min(2.2,st3d.zoom+0.2);draw3D(cv,prj,st3d);};
+  if($('zOut'))$('zOut').onclick=()=>{st3d.zoom=Math.max(0.6,st3d.zoom-0.2);draw3D(cv,prj,st3d);};
+  if($('rst3d'))$('rst3d').onclick=()=>{st3d.yaw=0.35;st3d.pitch=0.16;st3d.zoom=1;draw3D(cv,prj,st3d);};
+  if($('ac3d'))$('ac3d').onclick=()=>{const t=st3d.open>0.5?0:1,step=()=>{st3d.open+=(t-st3d.open)*0.18;if(Math.abs(t-st3d.open)<0.02){st3d.open=t;draw3D(cv,prj,st3d);$('ac3d').textContent=st3d.open>0.5?'🔒 Kapat':'🪟 Camları Aç';return;}draw3D(cv,prj,st3d);requestAnimationFrame(step);};requestAnimationFrame(step);};
+}
+
+function defterModal(){
+  const p=wiz.prj,sys=sistemler.find(s=>s.id===p.sistemId)||sistemler[0];
+  $('modalRoot').innerHTML=`<div class="modalBg" onclick="if(event.target===this)kapatM()"><div class="modal"><div class="modalHdr"><span>📷 Defterden Aktar (cm)</span><span style="cursor:pointer" onclick="kapatM()">✕</span></div>
+    <button class="btn" style="width:100%;margin-bottom:8px" id="dfKam">📸 Kameradan Defteri Çek</button><input id="dfInp" type="file" accept="image/*" capture="environment" style="display:none">
+    ${p.defterFoto?`<img src="${p.defterFoto}" style="max-width:100%;max-height:160px;border-radius:8px;margin-bottom:6px"><button class="btnG" style="width:100%;margin-bottom:8px" id="dfAi">✨ Fotoğraftan Otomatik Oku (AI)</button>`:''}
+    <label>Ölçüleri Yazın / Mikrofonla Söyleyin (cm)</label><textarea id="dfTxt" rows="2" placeholder="ör: 300x150 90 150x150"></textarea>
+    <button class="btn2" style="width:100%;margin-top:8px" id="dfMetin">📐 Yazıdan Cepheleri Oluştur</button>
+  </div></div>`;
+  $('dfKam').onclick=()=>$('dfInp').click();
+  $('dfInp').onchange=e=>{const f=e.target.files[0];if(!f)return;kucultFoto(f,820,0.72,d=>{p.defterFoto=d;defterModal();});};
+  $('dfMetin').onclick=()=>{
+    const txt=$('dfTxt').value.trim(),pcs=[...txt.matchAll(/(\d+(?:[.,]\d+)?)\s*[xX×*\/]\s*(\d+(?:[.,]\d+)?)/g)];
+    if(!pcs.length){alert('Örnek: 300x150 90 150x150');return;}
+    const acis=[...txt.matchAll(/\b(90|135|225|270)\b/g)].map(m=>m[1]+'°');
+    p.cepheler=pcs.map((m,i)=>{const g=parseFloat(m[1].replace(',','.')),y=parseFloat(m[2].replace(',','.')),sol=i===0?'Duvar':(acis[i-1]||'90°'),sag=i===pcs.length-1?'Duvar':(acis[i]||'90°'),n=Math.max(1,Math.ceil(g/(+sys.kesim.maxKanat||65)));return{gen:g,yuk:y,solAci:sol,sagAci:sag,paneller:Array.from({length:n},(_,j)=>({yon:'Sol',tip:j===0?'Kanat':'Hareketli',manuelBaza:null,manuelCam:null,kol:false,menfez:null,kombi:null}))};});
+    kapatM();renderWiz();
+  };
+  if($('dfAi'))$('dfAi').onclick=async()=>{
+    if(!ayar.geminiKey){alert('Otomatik okuma için Ayarlar > Gemini API Anahtarı girmelisiniz.');return;}
+    $('dfAi').textContent='⏳ Okunuyor...';$('dfAi').disabled=true;
+    try{
+      const b64=p.defterFoto.split(',')[1],res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(ayar.geminiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'Bu cam balkon ölçü defterini oku, tüm ölçüleri cm ver. Sadece JSON döndür: {"projeAdi":"","cepheler":[{"gen_cm":300,"yuk_cm":150,"sagAci":"Duvar","camSayisi":6}]}'},{inline_data:{mime_type:'image/jpeg',data:b64}}]}]})});
+      const j=await res.json(),txt=(j.candidates&&j.candidates[0].content.parts[0].text)||'',js=txt.match(/\{[\s\S]*\}/);
+      if(!js)throw new Error('Okunamadı');const d=JSON.parse(js[0]);if(d.projeAdi)p.ad=d.projeAdi;
+      if(Array.isArray(d.cepheler)&&d.cepheler.length)p.cepheler=d.cepheler.map((c,i)=>({gen:+c.gen_cm||200,yuk:+c.yuk_cm||150,solAci:i===0?'Duvar':(d.cepheler[i-1].sagAci||'90°'),sagAci:i===d.cepheler.length-1?'Duvar':(c.sagAci||'90°'),paneller:Array.from({length:Math.max(1,+c.camSayisi||Math.ceil((+c.gen_cm||200)/(+sys.kesim.maxKanat||65)))},(_,k)=>({yon:'Sol',tip:k===0?'Kanat':'Hareketli',manuelBaza:null,manuelCam:null,kol:false,menfez:null,kombi:null}))}));
+      kapatM();renderWiz();
+    }catch(err){alert('Hata: '+err.message);kapatM();renderWiz();}
+  };
+}
+
+function cepheEkleModal(){
+  const p=wiz.prj,sys=sistemler.find(s=>s.id===p.sistemId)||sistemler[0],sonYuk=p.cepheler.length?p.cepheler[0].yuk:'150';
+  $('modalRoot').innerHTML=`<div class="modalBg" onclick="if(event.target===this)kapatM()"><div class="modal"><div class="modalHdr" style="background:#e57373;color:#fff;margin:-15px -15px 10px;padding:12px 15px"><span>Cephe Ekle (cm)</span><span style="cursor:pointer" onclick="kapatM()">✕</span></div>
+    <div class="satir"><div><label>Genişlik (cm) *</label><input id="ce_g" type="number" step="0.1" placeholder="ör. 300"></div><div><label>Yükseklik (cm) *</label><input id="ce_y" type="number" step="0.1" value="${sonYuk}"></div></div>
+    <label>Cam Sayısı</label><input id="ce_n" type="number" placeholder="Max kanat enine göre oto">
+    <label>Sağ Açı</label><div class="chipRow" id="ceAci">${['Duvar','90°','135°','225°','270°'].map((a,i)=>`<span class="chip ${i===0?'aktif':''}" data-aci="${a}">${a}</span>`).join('')}</div>
+    <label>Toplanma Yönü</label><div class="chipRow" id="ceYon">${['Sola Topla','Sağa Topla','Sağa ve Sola','Sabit'].map((y,i)=>`<span class="chip ${i===0?'aktif':''}" data-yon="${y}">${y}</span>`).join('')}</div>
+    <div class="satir" style="margin-top:12px"><button class="btnR" style="flex:1" onclick="kapatM()">İPTAL</button><button class="btn" style="flex:1" id="ceOk">TAMAM</button></div>
+  </div></div>`;
+  document.querySelectorAll('#ceAci .chip').forEach(x=>x.onclick=()=>{document.querySelectorAll('#ceAci .chip').forEach(y=>y.classList.remove('aktif'));x.classList.add('aktif');});
+  document.querySelectorAll('#ceYon .chip').forEach(x=>x.onclick=()=>{document.querySelectorAll('#ceYon .chip').forEach(y=>y.classList.remove('aktif'));x.classList.add('aktif');});
+  $('ce_g').oninput=e=>{const g=+e.target.value||0;if(g>0)$('ce_n').value=Math.max(1,Math.ceil(g/(+sys.kesim.maxKanat||65)));};
+  $('ceOk').onclick=()=>{const g=+$('ce_g').value||0,y=+$('ce_y').value||0;if(g<20||y<20){alert('Geçerli cm ölçüsü girin.');return;}const n=Math.max(1,+$('ce_n').value||Math.ceil(g/(+sys.kesim.maxKanat||65))),sagAci=document.querySelector('#ceAci .chip.aktif').dataset.aci,yon=document.querySelector('#ceYon .chip.aktif').dataset.yon,solAci=p.cepheler.length?p.cepheler[p.cepheler.length-1].sagAci:'Duvar';const paneller=Array.from({length:n},(_,i)=>{let pt='Hareketli',py='Sol';if(yon==='Sabit')py='Sabit';else if(yon==='Sola Topla'){py='Sol';if(i===0)pt='Kanat';}else if(yon==='Sağa Topla'){py='Sağ';if(i===n-1)pt='Kanat';}else{py=i<Math.ceil(n/2)?'Sol':'Sağ';if(i===0||i===n-1)pt='Kanat';}return{yon:py,tip:pt,manuelBaza:null,manuelCam:null,kol:false,menfez:null,kombi:null};});p.cepheler.push({gen:g,yuk:y,solAci,sagAci,paneller});kapatM();renderWiz();};
+}
+
+/* ---------- CAM ÜZERİNE TIKLAYINCA: KOL / MENFEZ / KOMBİ / ÖLÇÜ ---------- */
+function camTikla(ci,pi){seciliCam=(seciliCam&&seciliCam.ci===ci&&seciliCam.pi===pi)?null:{ci,pi};renderWiz();}
+function renderCamSheet(){
+  const p=wiz.prj,{ci,pi}=seciliCam,c=p.cepheler[ci],pan=c.paneller[pi],sys=sistemler.find(s=>s.id===p.sistemId)||sistemler[0],{bazaEn,camEn}=panelBazaCamHesap(c,pi,p,sys);
+  $('sheetRoot').innerHTML=`<div class="altSheet">
+    <div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>${ci+1}. Cephe · ${pi+1}. Cam (${cmF(camEn)})</b><span style="cursor:pointer" id="csKapat">✕</span></div>
+    <div class="satir" style="margin-bottom:6px">
+      <button class="${pan.kol?'btn':'btn2'}" id="csKol" style="flex:1;padding:8px">🔑 ${pan.kol?'Kol Var':'Kol Ekle'}</button>
+      <button class="${pan.menfez?'btn':'btn2'}" id="csMen" style="flex:1;padding:8px">🌬️ ${pan.menfez?'Menfez Var':'Menfez Ekle'}</button>
+      <button class="${pan.kombi?'btnR':'btn2'}" id="csKom" style="flex:1;padding:8px">⭕ ${pan.kombi?'Kombi Var':'Kombi Ekle'}</button>
+    </div>
+    <div class="satir" style="margin-bottom:6px">
+      <div style="display:flex;gap:4px"><input id="sb_en" type="number" step="0.1" value="${bazaEn}" style="padding:7px"><button class="btn" id="sb_bU" style="padding:7px 9px">Baza</button></div>
+      <div style="display:flex;gap:4px"><input id="sc_en" type="number" step="0.1" value="${camEn}" style="padding:7px"><button class="btnG" id="sc_cU" style="padding:7px 9px">Cam</button></div>
+    </div>
+    <div class="satir"><button class="btn2" id="csOto" style="flex:1;padding:7px">Eşitle</button>
+      <select id="csYon" style="flex:1;padding:7px">${['Sol','Sabit','Sağ'].map(y=>`<option ${pan.yon===y?'selected':''}>${y}</option>`).join('')}</select>
+      <select id="csTip" style="flex:1;padding:7px">${['Hareketli','Kanat'].map(t=>`<option ${pan.tip===t?'selected':''}>${t}</option>`).join('')}</select>
+    </div></div>`;
+  $('csKapat').onclick=()=>{seciliCam=null;renderWiz();};
+  $('csKol').onclick=()=>{pan.kol=!pan.kol;renderWiz();};
+  $('csMen').onclick=()=>menfezModal(ci,pi);
+  $('csKom').onclick=()=>kombiModal(ci,pi);
+  $('sb_bU').onclick=()=>{pan.manuelBaza=+$('sb_en').value||null;pan.manuelCam=null;renderWiz();};
+  $('sc_cU').onclick=()=>{pan.manuelCam=+$('sc_en').value||null;pan.manuelBaza=null;renderWiz();};
+  $('csOto').onclick=()=>{c.paneller.forEach(x=>{x.manuelBaza=null;x.manuelCam=null;});renderWiz();};
+  $('csYon').onchange=e=>{pan.yon=e.target.value;renderWiz();};
+  $('csTip').onchange=e=>{pan.tip=e.target.value;renderWiz();};
+}
+
+function menfezModal(ci,pi){
+  const pan=wiz.prj.cepheler[ci].paneller[pi],m=pan.menfez||{cap:15};
+  $('modalRoot').innerHTML=`<div class="modalBg" onclick="if(event.target===this)kapatM()"><div class="modal"><div class="modalHdr"><span>🌬️ Menfez Ekle (${pi+1}. Cam)</span><span style="cursor:pointer" onclick="kapatM()">✕</span></div>
+    <label>Menfez Çapı (cm)</label><input id="mn_c" type="number" step="0.1" value="${m.cap}">
+    <div class="satir" style="margin-top:12px">${pan.menfez?`<button class="btnR" id="mnSil">Kaldır</button>`:''}<button class="btn" style="flex:2" id="mnOk">KAYDET</button></div>
+  </div></div>`;
+  if($('mnSil'))$('mnSil').onclick=()=>{pan.menfez=null;kapatM();renderWiz();};
+  $('mnOk').onclick=()=>{pan.menfez={cap:+$('mn_c').value||15};kapatM();renderWiz();};
+}
+
+function kombiModal(ci,pi){
+  const sys=sistemler.find(s=>s.id===wiz.prj.sistemId)||sistemler[0],k=sys.kesim;
+  const pan=wiz.prj.cepheler[ci].paneller[pi];
+  const kb=pan.kombi||{ust:40,yan:20,taraf:'sol',cap:12,ustPay:(+k.kombiUstPay||9),yanPay:(+k.kombiYanPay||3.5)};
+  $('modalRoot').innerHTML=`<div class="modalBg" onclick="if(event.target===this)kapatM()"><div class="modal">
+    <div class="modalHdr"><span>⭕ Kombi Deliği (${pi+1}. Cam)</span><span style="cursor:pointer" onclick="kapatM()">✕</span></div>
+    <div class="satir">
+      <div><label>Üstten Merkez (cm)</label><input id="kb_u" type="number" step="0.1" value="${kb.ust}"></div>
+      <div><label>Üst Cam Payı Düşümü (cm)</label><input id="kb_up" type="number" step="0.1" value="${kb.ustPay}"></div>
+    </div>
+    <div class="satir">
+      <div><label>Yandan Merkez (cm)</label><input id="kb_y" type="number" step="0.1" value="${kb.yan}"></div>
+      <div><label>Yan Cam Payı Düşümü (cm)</label><input id="kb_yp" type="number" step="0.1" value="${kb.yanPay}"></div>
+    </div>
+    <div class="satir">
+      <div><label>Hangi Yandan?</label><select id="kb_t"><option value="sol" ${kb.taraf==='sol'?'selected':''}>Soldan Merkez</option><option value="sag" ${kb.taraf==='sag'?'selected':''}>Sağdan Merkez</option></select></div>
+      <div><label>Delik Çapı (cm)</label><input id="kb_c" type="number" step="0.1" value="${kb.cap}"></div>
+    </div>
+    <div id="kbOzet" class="kart" style="background:#fef2f2;margin-top:8px;font-size:13px;color:#991b1b"></div>
+    <div class="satir" style="margin-top:10px">${pan.kombi?`<button class="btnR" id="kbSil">Kaldır</button>`:''}<button class="btn" style="flex:2" id="kbOk">OLUŞTUR</button></div>
+  </div></div>`;
+  const gOzet=()=>{
+    const u=+$('kb_u').value||0,up=+$('kb_up').value||0,y=+$('kb_y').value||0,yp=+$('kb_yp').value||0,c=+$('kb_c').value||12;
+    $('kbOzet').innerHTML=`<b>Cam Kesim Delik Merkezi:</b><br>Üstten Aşağı: <b>${cmF(r1(u-up))}</b> (${u} - ${up})<br>${$('kb_t').value==='sag'?'Sağdan':'Soldan'} İçeri: <b>${cmF(r1(y-yp))}</b> (${y} - ${yp}) · Çap: <b>Ø${c} cm</b>`;
+  };
+  gOzet();['kb_u','kb_up','kb_y','kb_yp','kb_c','kb_t'].forEach(x=>$(x).oninput=gOzet);
+  if($('kbSil'))$('kbSil').onclick=()=>{pan.kombi=null;kapatM();renderWiz();};
+  $('kbOk').onclick=()=>{pan.kombi={ust:+$('kb_u').value||40,ustPay:+$('kb_up').value||0,yan:+$('kb_y').value||20,yanPay:+$('kb_yp').value||0,taraf:$('kb_t').value,cap:+$('kb_c').value||12};kapatM();renderWiz();};
+}
+
+function usttenModal(){$('modalRoot').innerHTML=`<div class="modalBg" onclick="if(event.target===this)kapatM()"><div class="modal"><div class="modalHdr"><span>Üstten Görünüş</span><span style="cursor:pointer" onclick="kapatM()">✕</span></div>${usttenSVG(wiz.prj)}</div></div>`;}
+function fotoBuyutModal(src){$('modalRoot').innerHTML=`<div class="modalBg" onclick="kapatM()"><div class="modal" style="text-align:center"><img src="${src}" style="max-width:100%;max-height:75vh;border-radius:10px"><button class="btn2" style="width:100%;margin-top:10px" onclick="kapatM()">Kapat</button></div></div>`;}
+
+/* ---------- PROJE DETAY ---------- */
+function renderProjeDetay(){
+  const p=projeler.find(x=>x.id===aktifPrjId);if(!p){aktifPrjId=null;render();return;}
+  const c=cariler.find(x=>x.id===p.cariId)||{},h=hesaplaProje(p);p.secimler=p.secimler||{};p.yerFotolari=p.yerFotolari||[];
+  const mAd=p.musteriAd||c.ad||'Müşteri',mTel=p.musteriTel||c.tel||'';
+  setHdr('Proje Detay',()=>{aktifPrjId=null;fabAcik=false;render();},p.durum,()=>{const i=['Bekleyen','Üretimde','Tamamlandı'].indexOf(p.durum);p.durum=['Bekleyen','Üretimde','Tamamlandı'][(i+1)%3];saveP();renderProjeDetay();});
+  renderNav('home');
+
+  $('app').innerHTML=`
+    <div class="maviBaslik"><div style="display:flex;justify-content:space-between"><div><b style="font-size:18px">${esc(p.ad)}</b><div>${esc(mAd)} ${mTel?'· '+esc(mTel):''}</div></div><div style="text-align:right"><b>% ${h.karOran.toFixed(2)} Kâr</b><div class="kucuk" style="color:#e0f2fe">Maliyet: ${para(h.toplamAlan?h.toplamMaliyet/h.toplamAlan:0)} / ${para(h.toplamMaliyet)}</div></div></div><div style="display:flex;justify-content:space-between;margin-top:8px;padding-top:6px;border-top:1px solid rgba(255,255,255,.25)"><span>Alan/Satış: <b>${m2F(h.toplamAlan)} / ${para(h.m2Fiyat)}</b></span><span>Kazanç: <b>${para(h.kazanc)}</b></span></div></div>
+    ${p.durum==='Bekleyen'?`<button class="btnG" style="width:100%;margin-bottom:10px;padding:13px;font-size:15px" id="onayAlBtn">✅ Müşteri Onayladı → İşleme (Üretime) Al</button>`:''}
+    <div class="kart"><div class="kBaslik"><span>MÜŞTERİ TELEFONU & TEKLİF NOTU</span><button class="hdrBtn" id="hizliBilgiKay" style="background:rgba(255,255,255,.25)">Kaydet</button></div>
+      <div class="satir"><div><label style="margin-top:0">Müşteri Adı</label><input id="pd_mad" value="${esc(mAd)}"></div><div><label style="margin-top:0">Müşteri Telefonu</label><input id="pd_mtel" type="tel" value="${esc(mTel)}" placeholder="05xx xxx xx xx"></div></div>
+      <label>Sistem Açıklaması / Teklif Notu</label><textarea id="pd_snot" rows="2" placeholder="Teklif formunda görünecek not...">${esc(p.sistemNot||'')}</textarea>
+    </div>
+    <div class="tabs"><button class="${detayCizim==='2d'?'aktif':''}" id="pd2d">📐 2D Çizim</button><button class="${detayCizim==='3d'?'aktif':''}" id="pd3d">🧊 3D Görünüm</button></div>
+    <div style="margin-bottom:10px">${detayCizim==='2d'?cizimSVG(p,false,false,false):`<canvas id="pdCv3d" class="canvas3d"></canvas><div class="satir" style="margin-top:6px"><button class="btn" style="flex:1.5" id="ac3d">${st3d.open>0.5?'🔒 Kapat':'🪟 Camları Aç'}</button><button class="btn2" id="zIn">+</button><button class="btn2" id="zOut">−</button><button class="btn2" id="rst3d">🔄</button></div>`}</div>
+    <div class="satir" style="margin-bottom:10px"><button class="btn" style="flex:1" id="pdTek">📄 Teklif</button><button class="btnG" style="flex:1" id="pdIma">✂️ İmalat</button><button class="btn" style="flex:1;background:var(--navy)" id="pdCam">🪟 Cam Sip.</button></div>
+    <div class="kart"><div class="kBaslik"><span>📸 YERİN FOTOĞRAFLARI (${p.yerFotolari.length})</span><button class="hdrBtn" id="pdYfBtn" style="background:rgba(255,255,255,.25)">+ Fotoğraf Çek</button></div>
+      <input id="pdYfInp" type="file" accept="image/*" capture="environment" multiple style="display:none">
+      ${p.yerFotolari.length?`<div class="fotoGrid">${p.yerFotolari.map((src,i)=>`<div class="fotoItem"><img src="${src}" data-pfb="${i}"><button class="fotoSil" data-pfs="${i}">✕</button></div>`).join('')}</div>`:'<div class="kucuk">Henüz yer fotoğrafı eklenmedi.</div>'}
+    </div>
+    ${h.kalemler.map(k=>`<div class="kart"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="display:flex;align-items:center;gap:10px">${profilGorsel(k.u,42)}<div><b>${esc(k.ad)}</b><div class="kucuk">${k.olcuCm?(typeof k.olcuCm==='number'?cmF(k.olcuCm):k.olcuCm)+' · ':''}${k.acik}</div></div></div><div style="text-align:right"><b style="font-size:15px">${para(k.tutar)}</b><div class="kucuk">${k.adet} Adet</div></div></div>
+      ${k.secenekler.length?`<div style="margin-top:6px"><select data-secid="${esc(k.id)}" style="padding:6px 8px;font-size:13px;background:#f8fafc">${k.secenekler.map(op=>`<option ${k.secili===op?'selected':''}>${esc(op)}</option>`).join('')}</select></div>`:''}</div>`).join('')}
+    <button class="btnR" style="width:100%" id="pdSil">Projeyi Sil</button>`;
+
+  if($('onayAlBtn'))$('onayAlBtn').onclick=()=>{p.durum='Üretimde';saveP();alert('Proje müşteri onayıyla Üretimde (İşleme Alındı) durumuna geçirildi.');renderProjeDetay();};
+  $('hizliBilgiKay').onclick=()=>{p.musteriAd=$('pd_mad').value.trim();p.musteriTel=$('pd_mtel').value.trim();p.sistemNot=$('pd_snot').value;saveP();alert('Kaydedildi.');renderProjeDetay();};
+  $('pd2d').onclick=()=>{detayCizim='2d';renderProjeDetay();};$('pd3d').onclick=()=>{detayCizim='3d';renderProjeDetay();};
+  if(detayCizim==='3d')init3DCanvas(p,'pdCv3d');
+  $('pdYfBtn').onclick=()=>$('pdYfInp').click();
+  $('pdYfInp').onchange=e=>{[...e.target.files].forEach(f=>kucultFoto(f,720,0.68,d=>{p.yerFotolari.push(d);saveP();renderProjeDetay();}));};
+  document.querySelectorAll('[data-pfs]').forEach(b=>b.onclick=()=>{p.yerFotolari.splice(+b.dataset.pfs,1);saveP();renderProjeDetay();});
+  document.querySelectorAll('[data-pfb]').forEach(img=>img.onclick=()=>fotoBuyutModal(img.src));
+  document.querySelectorAll('[data-secid]').forEach(sel=>sel.onchange=()=>{p.secimler[sel.dataset.secid]=sel.value;saveP();});
+  $('pdTek').onclick=()=>{pdfView={id:p.id,tip:'teklif'};render();};$('pdIma').onclick=()=>{pdfView={id:p.id,tip:'imalat'};render();};$('pdCam').onclick=()=>{pdfView={id:p.id,tip:'cam'};render();};
+  $('pdSil').onclick=()=>{if(confirm('Silinsin mi?')){projeler=projeler.filter(x=>x.id!==p.id);saveP();aktifPrjId=null;render();}};
+  $('fabRoot').innerHTML=`<div class="fabMenu">${fabAcik?`<div class="fabItem" id="fbDuz">✏️ Düzenle</div><div class="fabItem" id="fbWp">💬 WhatsApp Onay İste</div><div class="fabItem" id="fbTek">📄 Teklif Formu</div><div class="fabItem" id="fbIma">✂️ İmalat Formu</div><div class="fabItem" id="fbCam">🪟 Cam Siparişi</div><div class="fabItem" id="fbMal">⚖️ Maliyet Analizi</div>`:''}<button class="fabBtn" id="fbTog">${fabAcik?'✕':'≡'}</button></div>`;
+  $('fbTog').onclick=()=>{fabAcik=!fabAcik;renderProjeDetay();};
+  if(fabAcik){$('fbDuz').onclick=()=>{fabAcik=false;baslatWiz(p);};$('fbWp').onclick=()=>{fabAcik=false;wpPaylas(p.id);};$('fbTek').onclick=()=>{fabAcik=false;pdfView={id:p.id,tip:'teklif'};render();};$('fbIma').onclick=()=>{fabAcik=false;pdfView={id:p.id,tip:'imalat'};render();};$('fbCam').onclick=()=>{fabAcik=false;pdfView={id:p.id,tip:'cam'};render();};$('fbMal').onclick=()=>{fabAcik=false;pdfView={id:p.id,tip:'maliyet'};render();};}
+}
+
+/* ---------- KURUMSAL TEKLİF & PASİNLER YAPI CAM SİPARİŞ PDF ---------- */
+function pdfIcerikHTML(p,tip){
+  const c=cariler.find(x=>x.id===p.cariId)||{},h=hesaplaProje(p),sisAd=musteriSistemAdi(h.sys);
+  const mAd=p.musteriAd||c.ad||p.ad,mTel=p.musteriTel||c.tel||'-',mAdr=c.adres||'-';
+
+  if(tip==='cam'){
+    const satirlar=Object.values(h.camGruplar).map((g,i)=>`<tr style="background:${i%2?'#f8fafc':'#fff'}"><td><b>${cmF(g.en)}</b></td><td><b>${cmF(g.boy)}</b></td><td><b>${g.adet} Adet</b></td><td><b>${m2F((g.en*g.boy/10000)*g.adet)}</b></td><td class="solT">${esc(g.not||'-')}</td></tr>`).join('');
+    return `<div style="background:#1b3b6f;color:#fff;text-align:center;padding:18px 12px">
+        <div style="font-size:24px;font-weight:800;letter-spacing:1px">${esc(ayar.firma||'PASİNLER YAPI')}</div>
+        <div style="font-size:12px;opacity:.9;margin-top:4px">CAM SİPARİŞ FORMU &nbsp;•&nbsp; ${esc(h.sys.camKal)} ${esc(sisAd)}</div>
+      </div>
+      <div style="padding:12px">
+        <div style="display:flex;justify-content:space-between;background:#f8fafc;border:1px solid #e2e8f0;padding:8px 10px;border-radius:6px;font-weight:700;color:#1b3b6f;margin-bottom:10px"><span>Tarih: ${trT(p.tarih)}</span><span>Tel: ${esc(ayar.tel||'-')}</span></div>
+        <div style="border:1.5px solid #94a3b8;border-radius:8px;padding:10px 12px;margin-bottom:10px;display:grid;grid-template-columns:85px 1fr;gap:4px;font-size:13px">
+          <span style="color:#1b3b6f;font-weight:700">Cam:</span><b>${esc(h.sys.camKal)}</b><span style="color:#1b3b6f;font-weight:700">Renk:</span><b>${esc(p.camRenk)}</b>
+          <span style="color:#1b3b6f;font-weight:700">Özellik:</span><b>TEMPERLİ + RODAJLI</b><span style="color:#1b3b6f;font-weight:700">Kenar:</span><b>Kenarlar Rodajlı</b>
+        </div>
+        <div style="margin-bottom:8px;font-size:13px"><b style="color:#1b3b6f">Müşteri Adı:</b> <b>${esc(mAd)}</b> ${mTel!=='-'?'('+esc(mTel)+')':''}</div>
+        <table><tr><th>GENİŞLİK</th><th>YÜKSEKLİK</th><th>ADET</th><th>TOPLAM m²</th><th class="solT">DELİK / MENFEZ</th></tr>${satirlar}</table>
+        <div style="background:#1b3b6f;color:#fff;text-align:center;padding:8px;font-weight:800;font-size:14px;margin-top:4px">TOPLAM: &nbsp; ${h.toplamCamAdet} ADET &nbsp;-&nbsp; ${m2F(h.toplamCamAlan)}</div>
+        <div style="text-align:center;font-size:10.5px;color:#475569;margin:8px 0 22px">Not: Tüm camlar temperli olacak, kenarlar rodajlı olacak. Ölçüler cm cinsindendir.</div>
+        <div style="display:flex;justify-content:space-around;margin-top:24px;font-size:11px;color:#475569"><div style="border-top:1px solid #94a3b8;width:36%;text-align:center;padding-top:4px">Teslim Alan</div><div style="border-top:1px solid #94a3b8;width:36%;text-align:center;padding-top:4px">Teslim Eden</div></div>
+      </div>
+      <div style="background:#1b3b6f;color:#fff;text-align:center;padding:8px;font-size:11px;margin-top:12px">${esc(ayar.firma)} &nbsp;•&nbsp; Tel: ${esc(ayar.tel)} &nbsp;•&nbsp; ${trT(p.tarih)}</div>`;
+  }
+
+  if(tip==='teklif'){
+    const snap=snap3DDataURL(p),kalan=Math.max(0,h.genelToplam-(+p.onOdeme||0));
+    return `<div style="background:linear-gradient(135deg,#1b3b6f 0%,#102a52 100%);color:#fff;padding:20px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #38bdf8">
+        <div>
+          <div style="font-size:23px;font-weight:800;letter-spacing:1px">${esc(ayar.firma||'PASİNLER YAPI')}</div>
+          <div style="font-size:11.5px;opacity:.9;margin-top:3px">Yetkili: ${esc(ayar.yetkili)} &nbsp;•&nbsp; Tel: ${esc(ayar.tel)} ${ayar.adres?'• '+esc(ayar.adres):''}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:15px;font-weight:800;background:rgba(255,255,255,.16);padding:6px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.3)">FİYAT TEKLİFİ</div>
+          <div style="font-size:11px;margin-top:5px">Tarih: ${trT(p.tarih)}</div>
+        </div>
+      </div>
+      <div style="padding:14px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+          <div style="border:1.5px solid #cbd5e1;border-radius:8px;padding:10px 12px;background:#f8fafc">
+            <div style="font-size:10px;font-weight:800;color:#1b3b6f;margin-bottom:4px;letter-spacing:.4px">SAYIN MÜŞTERİ</div>
+            <div style="font-weight:800;font-size:14px;color:#0f172a">${esc(mAd)}</div>
+            <div style="font-size:12px;color:#334155;margin-top:2px"><b>Tel:</b> ${esc(mTel)}</div>
+            ${mAdr!=='-'?`<div style="font-size:11px;color:#475569;margin-top:2px">${esc(mAdr)}</div>`:''}
+          </div>
+          <div style="border:1.5px solid #cbd5e1;border-radius:8px;padding:10px 12px;background:#f8fafc">
+            <div style="font-size:10px;font-weight:800;color:#1b3b6f;margin-bottom:4px;letter-spacing:.4px">PROJE BİLGİLERİ</div>
+            <div style="font-weight:800;font-size:14px;color:#0f172a">${esc(p.ad)}</div>
+            <div style="font-size:12px;color:#334155;margin-top:2px"><b>Sistem:</b> ${esc(sisAd)}</div>
+            <div style="font-size:11px;color:#475569;margin-top:2px"><b>Durum:</b> ${esc(p.durum==='Üretimde'?'Onaylandı / İşleme Alındı':'Teklif Aşamasında')}</div>
+          </div>
+        </div>
+
+        <div style="border:1.5px solid #cbd5e1;border-radius:8px;padding:10px;margin-bottom:12px;background:#fff">
+          <div style="font-size:11px;font-weight:800;color:#1b3b6f;margin-bottom:8px;text-align:center;letter-spacing:.4px">PROJE 3D &amp; 2D GÖRÜNÜMÜ</div>
+          <div style="display:flex;gap:10px;align-items:center">
+            ${snap?`<div style="flex:1;text-align:center"><img src="${snap}" style="width:100%;max-height:155px;object-fit:contain;border:1px solid #e2e8f0;border-radius:6px"><div style="font-size:9.5px;color:#64748b;margin-top:3px">3D Görünüm</div></div>`:''}
+            <div style="flex:1.25">${cizimSVG(p,false,true,true)}<div style="font-size:9.5px;color:#64748b;text-align:center;margin-top:3px">2D Cam Görünümü (${h.toplamCamAdet} Cam · Açılır Kanat Gösterimi)</div></div>
+          </div>
+        </div>
+
+        <table>
+          <tr><th class="solT">SİSTEM / AÇIKLAMA</th><th>CAM &amp; PROFİL</th><th>ADET</th><th>ALAN</th><th>m² FİYAT</th><th>TUTAR</th></tr>
+          <tr><td class="solT"><b>${esc(sisAd)}</b>
+            ${p.sistemNot?`<div style="font-size:10.5px;color:#1e293b;margin-top:3px">${esc(p.sistemNot).replace(/\n/g,'<br>')}</div>`:`<div style="font-size:10px;color:#475569;margin-top:2px">${p.montaj?'Montaj & Fitil & Aksesuar Dahil':'Demonte Teslim'}</div>`}
+            </td>
+            <td>${esc(p.aluRenk)}<br>${esc(h.sys.camKal)} ${esc(p.camRenk)}</td>
+            <td>${p.miktar}</td><td><b>${m2F(h.toplamAlan)}</b></td><td>${para(h.m2Fiyat)}</td><td><b>${para(h.araToplam)}</b></td></tr>
+          ${ayar.kdv>0?`<tr><td colspan="5" class="sagT">KDV (%${ayar.kdv})</td><td>${para(h.kdvTutar)}</td></tr>`:''}
+        </table>
+
+        <div style="background:#1b3b6f;color:#fff;padding:11px 14px;border-radius:0 0 6px 6px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px">
+          <span>GENEL TEKLİF TOPLAMI ${ayar.kdv>0?'(KDV Dahil)':''}</span><span>${para(h.genelToplam)}</span>
+        </div>
+        ${+p.onOdeme>0?`<div style="display:flex;justify-content:space-between;background:#f8fafc;border:1px solid #cbd5e1;padding:6px 10px;margin-top:4px;font-size:12px"><span>Ön Ödeme: <b>${para(p.onOdeme)}</b></span><span>Kalan Bakiye: <b>${para(kalan)}</b></span></div>`:''}
+
+        <div style="margin-top:10px;border:1.5px solid #16a34a;border-radius:8px;padding:9px 12px;background:#f0fdf4;color:#14532d;font-size:11.5px;text-align:center">
+          <b>BİLGİLENDİRME VE ONAY:</b> Lütfen yukarıdaki teklif detaylarını kontrol ediniz ve onaylayınız. <b>Onayınız alındıktan sonra siparişiniz işleme / imalata alınacaktır.</b>
+        </div>
+
+        <div style="margin-top:10px;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;background:#f8fafc;font-size:11px;line-height:1.5">
+          <b style="color:#1b3b6f">TEKLİF ŞARTLARI</b><br>${esc(ayar.teklifSart).replace(/\n/g,'<br>')}
+        </div>
+
+        <div style="display:flex;justify-content:space-around;margin-top:26px;font-size:11px;color:#475569">
+          <div style="border-top:1px solid #94a3b8;width:38%;text-align:center;padding-top:4px">Teklifi Veren (${esc(ayar.firma)})</div>
+          <div style="border-top:1px solid #94a3b8;width:38%;text-align:center;padding-top:4px">Müşteri Onay / İmza</div>
+        </div>
+      </div>
+      <div style="background:#1b3b6f;color:#fff;text-align:center;padding:8px;font-size:11px;margin-top:8px">${esc(ayar.firma)} &nbsp;•&nbsp; Tel: ${esc(ayar.tel)} &nbsp;•&nbsp; ${trT(p.tarih)}</div>`;
+  }
+
+  const ust=`<div style="padding:10px"><table><tr><th colspan="4">ŞİRKET & CARİ BİLGİLERİ</th></tr><tr><td class="solT"><b>Firma:</b> ${esc(ayar.firma)}</td><td class="solT"><b>Tel:</b> ${esc(ayar.tel)}</td><td class="solT"><b>Müşteri:</b> ${esc(mAd)} (${esc(mTel)})</td><td class="solT"><b>Proje:</b> ${esc(p.ad)} (${trT(p.tarih)})</td></tr></table>`;
+  if(tip==='imalat')return ust+`${cizimSVG(p,false,true,false)}<table><tr><th>Görsel</th><th class="solT">Ürün</th><th class="solT">Seçenek</th><th>Ölçü (cm)</th><th>Adet</th><th>Birim / Kg</th></tr>
+    ${h.kalemler.map(k=>`<tr><td>${profilGorsel(k.u,30)}</td><td class="solT">${esc(k.ad)}</td><td class="solT">${esc(k.secili||'-')}</td><td>${k.olcuCm?(typeof k.olcuCm==='number'?cmF(k.olcuCm):k.olcuCm):'-'}</td><td>${k.adet}</td><td>${k.tip==='alu'?k.kg.toFixed(2)+' kg':k.acik}</td></tr>`).join('')}</table>
+    <div style="margin-top:6px;font-weight:700">Yan Dikme: ${cmF(h.ortDikmeBoy)} · Fitil/H: ${cmF(h.fitilBoy)} · Toplam Alüminyum: ${h.aluKg.toFixed(2)} kg</div></div>`;
+  return ust+`<table><tr><th>Görsel</th><th class="solT">Malzeme</th><th>Birim Fiyat</th><th>Miktar / Kg</th><th>Toplam</th></tr>
+    ${h.kalemler.map(k=>`<tr><td>${profilGorsel(k.u,28)}</td><td class="solT">${esc(k.ad)} ${k.secili?`(${esc(k.secili)})`:''}</td><td>${para(k.birimFiyat)}</td><td>${k.adet} ad (${k.acik})</td><td>${para(k.tutar)}</td></tr>`).join('')}
+    ${h.iscilik?`<tr><td>-</td><td class="solT">İşçilik</td><td>${para(h.sys.iscilikM2)}/m²</td><td>${m2F(h.toplamAlan)}</td><td>${para(h.iscilik)}</td></tr>`:''}
+    <tr><td colspan="4" class="sagT"><b>TOPLAM CAM</b></td><td><b>${para(h.camMal)}</b></td></tr>
+    <tr><td colspan="4" class="sagT"><b>TOPLAM ALÜMİNYUM (${h.aluKg.toFixed(2)} kg)</b></td><td><b>${para(h.aluMal)}</b></td></tr>
+    <tr><td colspan="4" class="sagT"><b>TOPLAM MALİYET</b></td><td><b>${para(h.toplamMaliyet)}</b></td></tr>
+    <tr><td colspan="4" class="sagT"><b>KAZANÇ (%${h.karOran.toFixed(2)})</b></td><td><b>${para(h.kazanc)}</b></td></tr></table></div>`;
+}
+
+function renderPdfView(){
+  const p=projeler.find(x=>x.id===pdfView.id);if(!p){pdfView=null;render();return;}
+  const adlar={teklif:'Teklif Formu',imalat:'İmalat Formu',cam:'Cam Siparişi',maliyet:'Maliyet Analizi'};
+  setHdr('PDF Görüntüle – '+adlar[pdfView.tip],()=>{pdfView=null;render();});$('navRoot').innerHTML='';
+  const icerik=pdfIcerikHTML(p,pdfView.tip);
+  $('app').innerHTML=`<div class="satir noPrint" style="margin-bottom:10px"><button class="btn" style="flex:1" id="pvPrint">🖨️ Yazdır / PDF</button><button class="btnG" style="flex:1" id="pvIndir">⬇️ Dosya İndir</button><button class="btn2" style="flex:1" id="pvWp">💬 WhatsApp</button></div><div class="pdfSheet">${icerik}</div>`;
+  $('pvPrint').onclick=()=>window.print();$('pvWp').onclick=()=>wpPaylas(p.id);
+  $('pvIndir').onclick=()=>{
+    const doc=`<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>${esc(p.ad)}</title><style>*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:Arial,sans-serif;font-size:12px;padding:10px;margin:0}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:6px;text-align:center}th{background:#1b3b6f;color:#fff}.solT{text-align:left}.sagT{text-align:right}</style></head><body>${icerik}<script>window.print()<\/script></body></html>`;
+    const b=new Blob([doc],{type:'text/html;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`${p.ad}-${pdfView.tip}.html`;a.click();URL.revokeObjectURL(a.href);
+  };
+}
+
+function wpPaylas(id){
+  const p=projeler.find(x=>x.id===id),c=cariler.find(x=>x.id===p.cariId)||{},h=hesaplaProje(p),sisAd=musteriSistemAdi(h.sys);
+  const mAd=p.musteriAd||c.ad||'Müşterimiz',mTel=p.musteriTel||c.tel||'';
+  const t=`Sayın ${mAd},\n\n*${p.ad}* projesi için *${sisAd}* fiyat teklifimiz:\n`+
+    `• Renk: ${p.aluRenk} / ${h.sys.camKal} ${p.camRenk}\n`+
+    `• Alan: ${m2F(h.toplamAlan)}\n`+
+    (p.sistemNot?`• Açıklama: ${p.sistemNot}\n`:'')+
+    `• *GENEL TOPLAM: ${para(h.genelToplam)}*\n\n`+
+    `Lütfen teklifi kontrol edip *"ONAYLANDI"* yazarak yanıtlayınız. Onayınız alındıktan sonra siparişiniz işleme alınacaktır.\n\n`+
+    `${ayar.firma} · ${ayar.tel}`;
+  let num=mTel.replace(/\D/g,'');if(num.length===10&&num.startsWith('5'))num='90'+num;else if(num.length===11&&num.startsWith('05'))num='9'+num;
+  window.open(num.length>=12?`https://wa.me/${num}?text=${encodeURIComponent(t)}`:`https://wa.me/?text=${encodeURIComponent(t)}`,'_blank');
+}
+
+function renderAyar(){
+  setHdr('Ayarlar');renderNav('ayar');
+  $('app').innerHTML=`<div class="kart"><div class="kBaslik">Şirket Bilgileri</div>
+    <label>Firma Adı (PDF Başlığı)</label><input id="a_f" value="${esc(ayar.firma)}">
+    <div class="satir"><div><label>Yetkili</label><input id="a_y" value="${esc(ayar.yetkili)}"></div><div><label>Telefon</label><input id="a_t" type="tel" value="${esc(ayar.tel)}"></div></div>
+    <label>Adres</label><input id="a_a" value="${esc(ayar.adres)}">
+    <label>KDV Oranı (%)</label><input id="a_k" type="number" value="${ayar.kdv}">
+    <label>Teklif Şartları</label><textarea id="a_ts" rows="3">${esc(ayar.teklifSart)}</textarea>
+    <label>Gemini API Anahtarı (Opsiyonel – Defter Okuma İçin)</label><input id="a_gk" type="password" placeholder="AIza..." value="${esc(ayar.geminiKey||'')}">
+    <button class="btn" style="width:100%;margin-top:10px" id="aKay">KAYDET</button>
+  </div><div class="kart"><div class="kBaslik yesil">Yedekleme</div><div class="satir"><button class="btn2" style="flex:1" id="yInd">⬇️ Yedek İndir</button><button class="btn2" style="flex:1" id="yYukBtn">⬆️ Yedek Yükle</button></div><input id="yF" type="file" accept=".json" style="display:none"></div>`;
+  $('aKay').onclick=()=>{ayar.firma=$('a_f').value;ayar.yetkili=$('a_y').value;ayar.tel=$('a_t').value;ayar.adres=$('a_a').value;ayar.kdv=+$('a_k').value||0;ayar.teklifSart=$('a_ts').value;ayar.geminiKey=$('a_gk').value.trim();saveA();alert('Kaydedildi.');};
+  $('yInd').onclick=()=>{const b=new Blob([JSON.stringify({ayar,cariler,sistemler,projeler})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pasinler-yedek-'+bugun()+'.json';a.click();};
+  $('yYukBtn').onclick=()=>$('yF').click();
+  $('yF').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.ayar)ayar=d.ayar;if(d.cariler)cariler=d.cariler;if(d.sistemler)sistemler=d.sistemler;if(d.projeler)projeler=d.projeler;saveA();saveC();saveS();saveP();alert('Yedek yüklendi!');git('home');}catch(err){alert('Hatalı dosya.');}};r.readAsText(f);};
+}
+
+render();
+</script>
+</body>
+</html>
+```
+
+Kopyalayıp güncellediğinizde yeni **düz dikdörtgen 3D**, **Kol/Menfez/Kombi** seçimleri, **Teklif Formu** ve **Onay** akışının hepsi aktif olacaktır.
